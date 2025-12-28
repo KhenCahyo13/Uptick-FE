@@ -1,13 +1,15 @@
+import { IconChevronLeft, IconChevronRight, IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
+import type { FC } from "react";
+
+import { getPaginationPages } from "@/lib/pagination";
 import { useDataTableStore } from "@/stores/datatable-store";
 import type { ApiPagination } from "@/types/api";
-import type { FC } from "react";
-import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "../ui/pagination";
+
 import { Button } from "../ui/button";
-import { IconChevronLeft, IconChevronRight, IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
-import { getPaginationPages } from "@/lib/pagination";
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "../ui/pagination";
 
 export interface DataTablePaginationProps {
-    pagination: ApiPagination;
+    pagination: ApiPagination | undefined;
 }
 
 export const DataTablePagination: FC<DataTablePaginationProps> = ({
@@ -15,7 +17,7 @@ export const DataTablePagination: FC<DataTablePaginationProps> = ({
 }) => {
     const { page, setPage } = useDataTableStore();
 
-    const pages = getPaginationPages(page, pagination.last_page);
+    const pages = getPaginationPages(page, pagination?.last_page ?? 1);
 
     return (
         <div className="flex flex-col items-center gap-y-4 md:flex-row md:justify-between">
@@ -38,7 +40,7 @@ export const DataTablePagination: FC<DataTablePaginationProps> = ({
                         ) : (
                             <PaginationItem key={page}>
                                 <Button
-                                    variant={pagination.current_page === page ? 'outline' : 'ghost'}
+                                    variant={pagination?.current_page === page ? 'outline' : 'ghost'}
                                     onClick={() => setPage(Number(page))}
                                 >
                                     {page}
@@ -46,10 +48,10 @@ export const DataTablePagination: FC<DataTablePaginationProps> = ({
                             </PaginationItem>
                         )
                     )}
-                    <Button variant='outline' onClick={() => setPage(pagination.last_page)} disabled={pagination.current_page >= pagination.last_page}>
+                    <Button variant='outline' onClick={() => setPage(pagination?.last_page ?? 1)} disabled={(pagination?.current_page ?? 1) >= (pagination?.last_page ?? 1)}>
                         <IconChevronsRight />
                     </Button>
-                    <Button variant='outline' onClick={() => setPage(pagination.current_page + 1)} disabled={pagination.current_page >= pagination.last_page}>
+                    <Button variant='outline' onClick={() => setPage((pagination?.current_page ?? 1) + 1)} disabled={(pagination?.current_page ?? 1) >= (pagination?.last_page ?? 1)}>
                         <IconChevronRight />
                     </Button>
                 </PaginationContent>

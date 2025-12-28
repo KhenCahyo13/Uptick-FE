@@ -1,6 +1,7 @@
+import type { FC } from "react";
+
 import { cn } from "@/lib/utils";
 import type { LayoutProps } from "@/types/components";
-import type { FC } from "react";
 
 export const ContentLayout: FC<LayoutProps> = ({
     children,

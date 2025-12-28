@@ -1,5 +1,6 @@
-import type { Filter } from "@/types/components";
-import { create } from "zustand";
+import { create } from 'zustand';
+
+import type { Filter } from '@/types/components';
 
 interface DataTableState {
     openFiltersDialog: boolean;
@@ -21,10 +22,18 @@ export const useDataTableStore = create<DataTableState>((set) => ({
     limit: 10,
     page: 1,
     filters: [],
-    setOpenFiltersDialog: (open: boolean) => set(() => ({ openFiltersDialog: open })),
+    setOpenFiltersDialog: (open: boolean) =>
+        set(() => ({ openFiltersDialog: open })),
     setSearch: (search: string) => set(() => ({ search })),
     setLimit: (limit: number) => set(() => ({ limit })),
     setPage: (page: number) => set(() => ({ page })),
     setFilters: (filters: Filter[]) => set(() => ({ filters })),
-    resetDataTable: () => set(() => ({ openFiltersDialog: false, search: '', limit: 10, page: 1, filters: [] }))
+    resetDataTable: () =>
+        set(() => ({
+            openFiltersDialog: false,
+            search: '',
+            limit: 10,
+            page: 1,
+            filters: [],
+        })),
 }));

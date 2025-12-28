@@ -1,10 +1,12 @@
-import { useDataTableStore } from "@/stores/datatable-store";
+import { IconFilter } from "@tabler/icons-react";
 import type { FC, ReactNode } from "react";
+
+import { useDataTableStore } from "@/stores/datatable-store";
+
+import { Button } from "../ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
-import { Button } from "../ui/button";
-import { IconFilter } from "@tabler/icons-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Separator } from "../ui/separator";
 
 export interface DataTableHeaderProps {

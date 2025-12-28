@@ -1,16 +1,19 @@
-export const getPaginationPages = (current: number, last: number): (number | "ellipsis")[] => {
+export const getPaginationPages = (
+    current: number,
+    last: number
+): (number | 'ellipsis')[] => {
     if (last <= 3) {
         return Array.from({ length: last }, (_, i) => i + 1);
     }
 
-    const pages: (number | "ellipsis")[] = [];
+    const pages: (number | 'ellipsis')[] = [];
 
     // First page
     pages.push(1);
 
     // Left ellipsis
     if (current > 3) {
-        pages.push("ellipsis");
+        pages.push('ellipsis');
     }
 
     // Middle pages
@@ -23,7 +26,7 @@ export const getPaginationPages = (current: number, last: number): (number | "el
 
     // Right ellipsis
     if (current < last - 2) {
-        pages.push("ellipsis");
+        pages.push('ellipsis');
     }
 
     // Last page

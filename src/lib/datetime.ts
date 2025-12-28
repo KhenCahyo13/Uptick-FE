@@ -1,4 +1,7 @@
-export function formatToLocalDateTime(isoString: string, options?: Intl.DateTimeFormatOptions): string {
+export function formatToLocalDateTime(
+    isoString: string,
+    options?: Intl.DateTimeFormatOptions
+): string {
     const date = new Date(isoString);
     return date.toLocaleDateString('en-US', {
         year: 'numeric',

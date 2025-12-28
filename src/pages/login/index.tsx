@@ -1,12 +1,14 @@
-import { toast } from "sonner";
-import { loginFormDefaultValues, loginFormSchema } from "./schema";
-import LoginView from "./view"
 import { useForm } from "@tanstack/react-form"
 import { useMutation } from "@tanstack/react-query";
-import { login } from "@/api/auth";
-import type { LoginFormValues } from "./types";
-import { useAuthStore } from "@/stores/auth-store";
 import { useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
+
+import { login } from "@/api/auth";
+import { useAuthStore } from "@/stores/auth-store";
+
+import { loginFormDefaultValues, loginFormSchema } from "./schema";
+import type { LoginFormValues } from "./types";
+import LoginView from "./view"
 
 const Login = () => {
     const navigate = useNavigate();

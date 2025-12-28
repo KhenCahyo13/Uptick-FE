@@ -1,12 +1,14 @@
-import { memo, type FC } from "react";
-import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { SelectValue } from "@radix-ui/react-select";
+import { type FC,memo } from "react";
+
+import { DataTableBody } from "@/components/data-table/body";
+import { DataTableHeader } from "@/components/data-table/header";
+import { DataTablePagination } from "@/components/data-table/pagination";
+import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { DataTableHeader } from "@/components/data-table/header";
-import { DataTableBody } from "@/components/data-table/body";
-import { DataTablePagination } from "@/components/data-table/pagination";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+
 import { priorityOptions, statusOptions } from "../data";
 import type { TicketsDataTableProps } from "../types";
 

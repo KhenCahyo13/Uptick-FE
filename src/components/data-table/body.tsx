@@ -1,8 +1,9 @@
 import { flexRender, type Table as TanstackTableType } from "@tanstack/react-table";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
+
+import { FallbackAction } from "../fallback/action";
 import { FallbackImage } from "../fallback/image";
 import { Loader } from "../fallback/loader";
-import { FallbackAction } from "../fallback/action";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
 
 export interface DataTableBodyProps<TTable> {
     table: TanstackTableType<TTable>;

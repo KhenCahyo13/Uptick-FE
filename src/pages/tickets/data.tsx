@@ -1,9 +1,11 @@
+import { type ColumnDef } from "@tanstack/react-table"
+
 import { TtTableCell } from "@/components/data-table/cell";
 import { Badge } from "@/components/ui/badge";
-import type { Ticket } from "@/types/ticket";
-import { type ColumnDef } from "@tanstack/react-table"
-import { getPriorityBadgeClass, getStatusBadgeClass } from "./helper";
 import { formatToLocalDateTime } from "@/lib/datetime";
+import type { Ticket } from "@/types/ticket";
+
+import { getPriorityBadgeClass, getStatusBadgeClass } from "./helper";
 
 export const tabItems = [
     {

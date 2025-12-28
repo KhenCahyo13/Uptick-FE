@@ -1,6 +1,6 @@
-import { authenticatedApi } from "@/lib/axios";
-import type { ApiBaseResponse, ApiPagination } from "@/types/api";
-import type { Ticket } from "@/types/ticket";
+import { authenticatedApi } from '@/lib/axios';
+import type { ApiBaseResponse, ApiPagination } from '@/types/api';
+import type { Ticket } from '@/types/ticket';
 
 export const getTickets = async (
     search: string,
@@ -15,9 +15,9 @@ export const getTickets = async (
             limit,
             page,
             priority,
-            status
-        }
+            status,
+        },
     });
 
     return response.data;
-}
+};

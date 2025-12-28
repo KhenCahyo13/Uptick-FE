@@ -1,3 +1,6 @@
+import { type FC,memo } from "react"
+
+import { TfTextInput } from "@/components/tanstack-form/text-input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -5,9 +8,8 @@ import {
     FieldGroup,
     FieldSeparator,
 } from "@/components/ui/field"
-import { memo, type FC } from "react"
+
 import type { LoginViewProps } from "./types"
-import { TfTextInput } from "@/components/tanstack-form/text-input"
 
 const LoginView: FC<LoginViewProps> = ({
     form,

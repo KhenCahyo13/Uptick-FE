@@ -1,6 +1,7 @@
-import type { FC } from "react";
-import { Button } from "../ui/button";
 import { IconRefresh } from "@tabler/icons-react";
+import type { FC } from "react";
+
+import { Button } from "../ui/button";
 
 export interface FallbackActionProps {
     imagePath?: string;

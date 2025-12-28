@@ -1,10 +1,12 @@
-import { useEffect, type CSSProperties, type FC } from "react"
+import { Outlet, useNavigate } from "@tanstack/react-router"
+import { type CSSProperties, type FC,useEffect } from "react"
+
+import { useAuthStore } from "@/stores/auth-store"
+import type { LayoutProps } from "@/types/components"
+
 import { SidebarInset, SidebarProvider } from "../ui/sidebar"
 import { AppSidebar } from "./app-sidebar"
 import { SiteHeader } from "./site-header"
-import type { LayoutProps } from "@/types/components"
-import { Outlet, useNavigate } from "@tanstack/react-router"
-import { useAuthStore } from "@/stores/auth-store"
 
 export const AuthenticatedLayout: FC<LayoutProps> = ({
     children
@@ -16,7 +18,7 @@ export const AuthenticatedLayout: FC<LayoutProps> = ({
         if (!tokens) {
             navigate({ to: '/login' });
         }
-    }, [tokens]);
+    }, [tokens, navigate]);
 
     return (
         <SidebarProvider

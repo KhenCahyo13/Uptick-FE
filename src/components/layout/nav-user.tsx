@@ -5,7 +5,12 @@ import {
     IconNotification,
     IconUserCircle,
 } from "@tabler/icons-react"
+import { useMutation } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router"
+import { useCallback } from "react"
+import { toast } from "sonner"
 
+import { logout } from "@/api/auth"
 import {
     Avatar,
     AvatarFallback,
@@ -26,11 +31,6 @@ import {
     useSidebar,
 } from "@/components/ui/sidebar"
 import { useAuthStore } from "@/stores/auth-store"
-import { useMutation } from "@tanstack/react-query"
-import { logout } from "@/api/auth"
-import { useNavigate } from "@tanstack/react-router"
-import { toast } from "sonner"
-import { useCallback } from "react"
 
 export function NavUser() {
     const navigate = useNavigate();

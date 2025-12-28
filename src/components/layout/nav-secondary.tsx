@@ -1,5 +1,6 @@
-import * as React from "react"
 import { IconSettings } from "@tabler/icons-react"
+import { Link, useMatchRoute } from "@tanstack/react-router"
+import * as React from "react"
 
 import {
     SidebarGroup,
@@ -8,7 +9,6 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { Link, useMatchRoute } from "@tanstack/react-router"
 import { cn } from "@/lib/utils"
 
 const navItems = [

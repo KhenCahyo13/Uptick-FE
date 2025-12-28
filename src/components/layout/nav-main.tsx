@@ -1,4 +1,5 @@
 import { IconCirclePlusFilled, IconDashboard, IconMail } from "@tabler/icons-react"
+import { Link, useMatchRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button"
 import {
@@ -8,7 +9,6 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { Link, useMatchRoute } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 const navItems = [

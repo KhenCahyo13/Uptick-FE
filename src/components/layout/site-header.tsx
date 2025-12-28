@@ -1,9 +1,10 @@
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
-import { SidebarTrigger } from "@/components/ui/sidebar"
 import { IconBell, IconSun } from "@tabler/icons-react"
 import { useMatches } from "@tanstack/react-router"
 import { useMemo } from "react"
+
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { SidebarTrigger } from "@/components/ui/sidebar"
 
 export function SiteHeader() {
     const matches = useMatches();

@@ -1,11 +1,10 @@
-import type { ApiPagination } from "@/types/api";
-import type { Ticket } from "@/types/ticket";
 import type { Table } from "@tanstack/react-table";
 
-export interface TicketsViewProps extends TicketsDataTableProps {}
+import type { ApiPagination } from "@/types/api";
+import type { Ticket } from "@/types/ticket";
 
 export interface TicketsDataTableProps {
-    paginaton: ApiPagination;
+    paginaton: ApiPagination | undefined;
     ticketsTable: Table<Ticket>;
     tempPriorityFilter: string | null;
     tempStatusFilter: string | null;
@@ -17,3 +16,5 @@ export interface TicketsDataTableProps {
     handleApplyFilters: () => void;
     handleResetFilters: () => void;
 }
+
+export type TicketsViewProps = TicketsDataTableProps;

@@ -1,4 +1,6 @@
+import { Link } from "@tanstack/react-router"
 import * as React from "react"
+
 import {
     Sidebar,
     SidebarContent,
@@ -8,10 +10,10 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
+
 import { NavMain } from "./nav-main"
 import { NavSecondary } from "./nav-secondary"
 import { NavUser } from "./nav-user"
-import { Link } from "@tanstack/react-router"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     return (

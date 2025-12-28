@@ -1,8 +1,10 @@
-import { memo, type FC } from "react";
+import { type FC,memo } from "react";
+
+import { ContentLayout } from "@/components/layout/content-layout";
+
 import TicketCardOverview from "./components/card-overview";
 import TicketsDataTable from "./components/data-table";
 import type { TicketsViewProps } from "./types";
-import { ContentLayout } from "@/components/layout/content-layout";
 
 const TicketsView: FC<TicketsViewProps> = ({
     paginaton,

@@ -1,5 +1,6 @@
-import { cn } from "@/lib/utils";
 import type { FC, ReactNode } from "react";
+
+import { cn } from "@/lib/utils";
 
 export interface TtTableCellProps {
     className?: string;
