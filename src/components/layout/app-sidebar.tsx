@@ -1,9 +1,5 @@
 import * as React from "react"
 import {
-    IconInnerShadowTop,
-} from "@tabler/icons-react"
-
-import {
     Sidebar,
     SidebarContent,
     SidebarFooter,
@@ -28,14 +24,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                             className="data-[slot=sidebar-menu-button]:p-1.5!"
                         >
                             <Link to="/">
-                                <IconInnerShadowTop className="size-5!" />
-                                <span className="text-base font-semibold">Uptick</span>
+                                <img src="/assets/logos/logo-light.png" alt="Upstick Logo" className="w-24" />
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
             </SidebarHeader>
-            <SidebarContent>
+            <SidebarContent className="mt-2">
                 <NavMain />
                 <NavSecondary className="mt-auto" />
             </SidebarContent>

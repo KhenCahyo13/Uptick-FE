@@ -8,12 +8,13 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { Link } from "@tanstack/react-router"
+import { Link, useMatchRoute } from "@tanstack/react-router"
+import { cn } from "@/lib/utils"
 
 const navItems = [
     {
         title: "Settings",
-        url: "#",
+        url: "/settings",
         icon: IconSettings,
     },
 ]
@@ -21,20 +22,35 @@ const navItems = [
 export function NavSecondary({
     ...props
 }: React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+    const matchRoute = useMatchRoute();
+
     return (
         <SidebarGroup {...props}>
             <SidebarGroupContent>
                 <SidebarMenu>
-                    {navItems.map((item) => (
-                        <SidebarMenuItem key={item.title}>
-                            <SidebarMenuButton asChild>
-                                <Link to={item.url}>
-                                    <item.icon />
-                                    <span>{item.title}</span>
-                                </Link>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                    ))}
+                    {navItems.map((item) => {
+                        const isActive = matchRoute({
+                            to: item.url,
+                            fuzzy: false
+                        });
+
+                        return (
+                            <SidebarMenuItem key={item.title}>
+                                <SidebarMenuButton
+                                    tooltip={item.title}
+                                    asChild
+                                    className={cn(
+                                        isActive !== false && "bg-primary/10 font-medium"
+                                    )}
+                                >
+                                    <Link to={item.url}>
+                                        {item.icon && <item.icon />}
+                                        <span>{item.title}</span>
+                                    </Link>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        )
+                    })}
                 </SidebarMenu>
             </SidebarGroupContent>
         </SidebarGroup>

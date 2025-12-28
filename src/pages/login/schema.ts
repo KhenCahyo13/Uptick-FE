@@ -7,6 +7,6 @@ export const loginFormSchema = z.object({
 });
 
 export const loginFormDefaultValues: LoginFormValues = {
-    email: "",
-    password: "",
+    email: "john.doe@example.com",
+    password: "password123",
 };
