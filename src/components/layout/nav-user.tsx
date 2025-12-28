@@ -9,7 +9,6 @@ import {
 import {
     Avatar,
     AvatarFallback,
-    AvatarImage,
 } from "@/components/ui/avatar"
 import {
     DropdownMenu,
@@ -26,9 +25,32 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from "@/components/ui/sidebar"
+import { useAuthStore } from "@/stores/auth-store"
+import { useMutation } from "@tanstack/react-query"
+import { logout } from "@/api/auth"
+import { useNavigate } from "@tanstack/react-router"
+import { toast } from "sonner"
+import { useCallback } from "react"
 
 export function NavUser() {
+    const navigate = useNavigate();
     const { isMobile } = useSidebar()
+    const { user, clearAuth } = useAuthStore();
+
+    const logoutMutation = useMutation({
+        mutationFn: () => logout(),
+        onSuccess: () => {
+            clearAuth();
+            navigate({ to: '/login' });
+        },
+        onError: () => {
+            toast.error("Failed to log out. Please try again.");
+        }
+    });
+
+    const handleLogout = useCallback(() => {
+        logoutMutation.mutate();
+    }, [logoutMutation]);
 
     return (
         <SidebarMenu>
@@ -39,14 +61,13 @@ export function NavUser() {
                             size="lg"
                             className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                         >
-                            <Avatar className="h-8 w-8 rounded-lg grayscale">
-                                <AvatarImage src='https://github.com/shadcn.png' alt="User Avatar" />
-                                <AvatarFallback className="rounded-lg">KH</AvatarFallback>
+                            <Avatar className="h-9 w-9 rounded-md">
+                                <AvatarFallback className="rounded-md bg-primary text-white font-medium">{user?.name.slice(0, 2).toUpperCase()}</AvatarFallback>
                             </Avatar>
                             <div className="grid flex-1 text-left text-sm leading-tight">
-                                <span className="truncate font-medium">Khen Cahyo</span>
+                                <span className="truncate font-medium">{user?.name}</span>
                                 <span className="text-muted-foreground truncate text-xs">
-                                    khen@example.com
+                                    {user?.email}
                                 </span>
                             </div>
                             <IconDotsVertical className="ml-auto size-4" />
@@ -60,14 +81,13 @@ export function NavUser() {
                     >
                         <DropdownMenuLabel className="p-0 font-normal">
                             <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                                <Avatar className="h-8 w-8 rounded-lg">
-                                    <AvatarImage src='https://github.com/shadcn.png' alt="User Avatar" />
-                                    <AvatarFallback className="rounded-lg">KH</AvatarFallback>
+                                <Avatar className="h-9 w-9 rounded-md">
+                                    <AvatarFallback className="rounded-md bg-primary text-white font-medium">{user?.name.slice(0, 2).toUpperCase()}</AvatarFallback>
                                 </Avatar>
                                 <div className="grid flex-1 text-left text-sm leading-tight">
-                                    <span className="truncate font-medium">Khen Cahyo</span>
+                                    <span className="truncate font-medium">{user?.name}</span>
                                     <span className="text-muted-foreground truncate text-xs">
-                                        khen@example.com
+                                        {user?.email}
                                     </span>
                                 </div>
                             </div>
@@ -88,8 +108,8 @@ export function NavUser() {
                             </DropdownMenuItem>
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>
-                            <IconLogout />
+                        <DropdownMenuItem className="text-destructive" onClick={handleLogout} disabled={logoutMutation.isPending}>
+                            <IconLogout className="text-destructive" />
                             Log out
                         </DropdownMenuItem>
                     </DropdownMenuContent>

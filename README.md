@@ -43,6 +43,23 @@ export default defineConfig([
 ])
 ```
 
+## API Clients
+
+- **publicApi**: Axios instance without auth header for public endpoints.
+- **authenticatedApi**: Axios instance that attaches the access token and refreshes it automatically on 401.
+
+Usage:
+
+```ts
+import { publicApi, authenticatedApi } from '@/lib/axios'
+
+// Public request
+await publicApi.get('/health')
+
+// Authenticated request
+const me = await authenticatedApi.get('/auth/me')
+```
+
 You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js

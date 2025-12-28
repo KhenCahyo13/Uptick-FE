@@ -36,7 +36,7 @@ export function TfTextInput<TForm extends { Field: any; state: { values: Record<
                             onChange={(e) => field.handleChange(e.target.value)}
                             aria-invalid={isInvalid}
                             placeholder={props.placeholder}
-                            autoComplete={props.autoComplete}
+                            autoComplete={props.autoComplete ?? 'off'}
                         />
 
                         {isInvalid && (
