@@ -8,7 +8,7 @@ import { useAuthStore } from '@/stores/auth-store';
 import type { AuthToken } from '@/types/auth';
 
 const BASE_API_URL = import.meta.env.VITE_API_BASE_URL as string;
-const REFRESH_TOKEN_URL = `${BASE_API_URL}/auth/refresh`;
+const REFRESH_TOKEN_URL = '/auth/refresh';
 
 export const publicApi: AxiosInstance = axios.create({
     baseURL: BASE_API_URL,
