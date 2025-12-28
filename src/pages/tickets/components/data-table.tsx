@@ -1,0 +1,95 @@
+import { memo, type FC } from "react";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+import { SelectValue } from "@radix-ui/react-select";
+import { DialogFooter } from "@/components/ui/dialog";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { DataTableHeader } from "@/components/data-table/header";
+import { DataTableBody } from "@/components/data-table/body";
+import { DataTablePagination } from "@/components/data-table/pagination";
+import { priorityOptions, statusOptions } from "../data";
+import type { TicketsDataTableProps } from "../types";
+
+const TicketsDataTable: FC<TicketsDataTableProps> = ({
+    paginaton,
+    ticketsTable,
+    tempPriorityFilter,
+    tempStatusFilter,
+    isTicketsLoading,
+    isTicketsError,
+    setTempPriorityFilter,
+    setTempStatusFilter,
+    refetchTickets,
+    handleApplyFilters,
+    handleResetFilters,
+}) => (
+    <div className="flex flex-col gap-6">
+        {/* Header */}
+        <DataTableHeader
+            title="Tickets Data"
+            filtersContent={
+                <>
+                    <div className="flex flex-col gap-y-4">
+                        <Field>
+                            <FieldLabel>Priority</FieldLabel>
+                            <Select
+                                value={tempPriorityFilter?.toString() ?? ''}
+                                onValueChange={(value) => setTempPriorityFilter(value)}
+                            >
+                                <SelectTrigger className="w-fit">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {priorityOptions.map((item) => (
+                                        <SelectItem key={item.value} value={item.value.toString()}>
+                                            {item.label}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </Field>
+                        <Field>
+                            <FieldLabel>Status</FieldLabel>
+                            <Select
+                                value={tempStatusFilter?.toString() ?? ''}
+                                onValueChange={(value) => setTempStatusFilter(value)}
+                            >
+                                <SelectTrigger className="w-fit">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {statusOptions.map((item) => (
+                                        <SelectItem key={item.value} value={item.value.toString()}>
+                                            {item.label}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </Field>
+                    </div>
+                    <DialogFooter>
+                        <Button onClick={handleResetFilters} variant='secondary'>Reset</Button>
+                        <Button onClick={handleApplyFilters}>Apply</Button>
+                    </DialogFooter>
+                </>
+            }
+        />
+        {/* Body */}
+        <DataTableBody
+            table={ticketsTable}
+            isLoading={isTicketsLoading}
+            isError={isTicketsError}
+            refetchData={refetchTickets}
+            fallbackMessage="No tickets data found."
+            loaderMessage="Loading tickets data..."
+        />
+        {/* Footer */}
+        {!isTicketsLoading && !isTicketsError && (
+            <DataTablePagination
+                pagination={paginaton}
+            />
+        )}
+    </div>
+);
+
+export default memo(TicketsDataTable);

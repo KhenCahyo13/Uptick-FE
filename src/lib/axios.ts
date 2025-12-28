@@ -34,9 +34,13 @@ async function refreshAccessToken(): Promise<AuthToken | null> {
     try {
         const response = await publicApi.post<AuthToken>(REFRESH_TOKEN_URL, {
             refresh_token: tokens.refresh_token,
+        }, {
+            headers: {
+                Authorization: `Bearer ${tokens.refresh_token}`
+            }
         })
         return response.data
-    } catch {
+    } catch (error) {
         return null
     }
 }
@@ -56,7 +60,7 @@ authenticatedApi.interceptors.response.use(
         const status = error.response?.status
         const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean }
 
-        if (status === 401 && originalRequest && !originalRequest._retry) {
+        if ((status === 401 || status === 500) && originalRequest && !originalRequest._retry) {
             originalRequest._retry = true
 
             try {
