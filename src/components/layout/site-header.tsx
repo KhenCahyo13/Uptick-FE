@@ -5,6 +5,7 @@ import { useMemo } from "react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
+import { NavNotifications } from "./nav-notifications"
 
 export function SiteHeader() {
     const matches = useMatches();
@@ -34,10 +35,8 @@ export function SiteHeader() {
                 />
                 <h1 className="font-medium text-primary">{pageTitle}</h1>
                 <div className="ml-auto flex items-center gap-2">
-                    <Button variant="outline" size="icon" className="hidden sm:flex">
-                        <IconBell />
-                    </Button>
-                    <Button variant="outline" size="icon" className="hidden sm:flex">
+                    <NavNotifications />
+                    <Button variant="outline" size="icon">
                         <IconSun />
                     </Button>
                 </div>

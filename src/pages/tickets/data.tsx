@@ -9,7 +9,7 @@ import { formatToLocalDateTime } from "@/lib/datetime";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Ticket } from "@/types/ticket";
 
-import { getPriorityBadgeClass, getStatusBadgeClass } from "./helper";
+import { getPriorityBadgeClass, getStatusBadgeClass } from "@/lib/notification";
 
 export const tabItems = [
     {
@@ -46,7 +46,7 @@ export const statusOptions = [
 
 export const ticketsTableColumns: ColumnDef<Ticket>[] = [
     {
-        accessorKey: '#',
+        accessorKey: 'id',
         header: '#',
         cell: ({ row }) => {
             return (
@@ -123,7 +123,7 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
         }
     },
     {
-        accessorKey: '#',
+        accessorKey: 'actions',
         header: 'Actions',
         cell: ({ row }) => {
             const status = row.original.status_label;
