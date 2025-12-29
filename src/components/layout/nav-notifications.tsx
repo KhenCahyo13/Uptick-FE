@@ -12,6 +12,8 @@ import { getPriorityBadgeClass, getPriorityIconColor, getPriorityLabel } from "@
 import { cn } from "@/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { useComponentsStore } from "@/stores/components";
+import { useAuthStore } from "@/stores/auth-store";
+import { useNotificationSocket } from "@/hooks/use-notification-socket";
 
 const NotificationSkeleton = () => (
     Array.from({ length: 5 }).map((_, index) => ((
@@ -29,12 +31,17 @@ const NotificationSkeleton = () => (
 
 export const NavNotifications = () => {
     const navigate = useNavigate();
+    const { user } = useAuthStore();
     const { setOpenNotificationsSheet } = useComponentsStore();
 
     const { data: notifications, isLoading: isNotificationsLoading, isError: isNotificationsError, refetch: refetchNotifications } = useQuery({
         queryKey: ['notifications'],
         queryFn: () => getNotifications(),
     });
+
+    if (user) {
+        useNotificationSocket(user.id);
+    }
 
     const slicedNotifications = useMemo(() => {
         if (notifications?.data) {
@@ -76,7 +83,7 @@ export const NavNotifications = () => {
                                 >
                                     <div className={cn(
                                         'flex gap-x-4 w-92',
-                                        notification.read_at && 'bg-primary/5'
+                                        !notification.read_at && 'bg-primary/5'
                                     )}>
                                         <div className={cn(
                                             'size-10 rounded-md flex items-center justify-center',

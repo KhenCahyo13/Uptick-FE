@@ -10,6 +10,8 @@ import { useQuery } from "@tanstack/react-query"
 import { getNotifications } from "@/api/me"
 import { FallbackAction } from "../fallback/action"
 import { FallbackImage } from "../fallback/image"
+import { useAuthStore } from "@/stores/auth-store"
+import { useNotificationSocket } from "@/hooks/use-notification-socket"
 
 const NotificationSkeleton = () => (
     Array.from({ length: 5 }).map((_, index) => ((
@@ -24,12 +26,18 @@ const NotificationSkeleton = () => (
 )
 
 export const NotificationsSheet = () => {
+    const { user } = useAuthStore();
     const { openNotificationsSheet, setOpenNotificationsSheet } = useComponentsStore();
 
     const { data: notifications, isLoading: isNotificationsLoading, isError: isNotificationsError, refetch: refetchNotifications } = useQuery({
         queryKey: ['notifications'],
         queryFn: () => getNotifications(),
     });
+
+    if (user) {
+        useNotificationSocket(user.id);
+    }
+
     return (
         <Sheet open={openNotificationsSheet} onOpenChange={setOpenNotificationsSheet}>
             <SheetContent className="w-full md:w-sm gap-2">
@@ -78,12 +86,14 @@ export const NotificationsSheet = () => {
                         )
                     )}
                 </div>
-                <SheetFooter>
-                    <Button>
-                        <IconCheck />
-                        Mark All as Read
-                    </Button>
-                </SheetFooter>
+                {notifications?.data && notifications.data.length > 0 && (
+                    <SheetFooter>
+                        <Button>
+                            <IconCheck />
+                            Mark All as Read
+                        </Button>
+                    </SheetFooter>
+                )}
             </SheetContent>
         </Sheet >
     )
