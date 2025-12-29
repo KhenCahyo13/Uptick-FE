@@ -1,4 +1,4 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
 interface ComponentsState {
     openCreateTicketSheet: boolean;
@@ -7,5 +7,6 @@ interface ComponentsState {
 
 export const useComponentsStore = create<ComponentsState>((set) => ({
     openCreateTicketSheet: false,
-    setOpenCreateTicketSheet: (value: boolean) => set({ openCreateTicketSheet: value }),
+    setOpenCreateTicketSheet: (value: boolean) =>
+        set({ openCreateTicketSheet: value }),
 }));

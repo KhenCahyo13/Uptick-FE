@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext"
 import {
   $getSelection,
@@ -6,6 +5,7 @@ import {
   COMMAND_PRIORITY_CRITICAL,
   SELECTION_CHANGE_COMMAND,
 } from "lexical"
+import { useEffect } from "react"
 
 import { useToolbarContext } from "@/components/editor/context/toolbar-context"
 

@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { $isLinkNode } from "@lexical/link"
 import { $findMatchingParent } from "@lexical/utils"
 import {
@@ -18,6 +17,7 @@ import {
   IndentDecreaseIcon,
   IndentIncreaseIcon,
 } from "lucide-react"
+import { useState } from "react"
 
 import { useToolbarContext } from "@/components/editor/context/toolbar-context"
 import { useUpdateToolbarHandler } from "@/components/editor/editor-hooks/use-update-toolbar"

@@ -1,4 +1,9 @@
+import { useForm } from "@tanstack/react-form";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import z from "zod";
+
+import { createTicket } from "@/api/tickets";
 import {
     Sheet,
     SheetContent,
@@ -7,18 +12,15 @@ import {
     SheetHeader,
     SheetTitle,
 } from "@/components/ui/sheet"
-import { Button } from "../ui/button";
-import { useComponentsStore } from "@/stores/components";
-import { useForm } from "@tanstack/react-form";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createTicket } from "@/api/tickets";
-import { toast } from "sonner";
-import { TfTextInput } from "../tanstack-form/text-input";
-import { TfSelectInput } from "../tanstack-form/select-input";
 import { priorityOptions } from "@/pages/tickets/data";
-import { FieldGroup } from "../ui/field";
+import { useComponentsStore } from "@/stores/components";
+
 import { TfEditorInput } from "../tanstack-form/editor-input";
 import { TfFileInput } from "../tanstack-form/file-input";
+import { TfSelectInput } from "../tanstack-form/select-input";
+import { TfTextInput } from "../tanstack-form/text-input";
+import { Button } from "../ui/button";
+import { FieldGroup } from "../ui/field";
 
 export type CreateTicketFormValues = z.infer<typeof createTicketFormSchema>;
 

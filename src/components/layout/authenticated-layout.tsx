@@ -6,8 +6,8 @@ import type { LayoutProps } from "@/types/components"
 
 import { SidebarInset, SidebarProvider } from "../ui/sidebar"
 import { AppSidebar } from "./app-sidebar"
-import { SiteHeader } from "./site-header"
 import { CreateTicketSheet } from "./create-ticket-sheet"
+import { SiteHeader } from "./site-header"
 
 export const AuthenticatedLayout: FC<LayoutProps> = ({
     children

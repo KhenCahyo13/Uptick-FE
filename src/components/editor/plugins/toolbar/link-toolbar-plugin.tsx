@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useState } from "react"
 import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link"
 import {
   $isRangeSelection,
@@ -7,6 +6,7 @@ import {
   KEY_MODIFIER_COMMAND,
 } from "lexical"
 import { LinkIcon } from "lucide-react"
+import { useCallback, useEffect, useState } from "react"
 
 import { useToolbarContext } from "@/components/editor/context/toolbar-context"
 import { useUpdateToolbarHandler } from "@/components/editor/editor-hooks/use-update-toolbar"

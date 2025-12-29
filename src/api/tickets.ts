@@ -31,12 +31,14 @@ export const getTicketsOverview = async (): Promise<
     return response.data;
 };
 
-export const createTicket = async(payload: CreateTicketFormValues): Promise<ApiBaseResponse<Ticket, null, null>> => {
+export const createTicket = async (
+    payload: CreateTicketFormValues
+): Promise<ApiBaseResponse<Ticket, null, null>> => {
     const formData = new FormData();
     formData.append('title', payload.title);
     formData.append('description', payload.description);
     formData.append('priority', payload.priority);
-    
+
     if (payload.attachments) {
         payload.attachments.forEach((file, index) => {
             formData.append(`attachments[${index}]`, file);
@@ -50,4 +52,4 @@ export const createTicket = async(payload: CreateTicketFormValues): Promise<ApiB
     });
 
     return response.data;
-}
+};

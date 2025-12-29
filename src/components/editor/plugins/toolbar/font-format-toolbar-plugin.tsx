@@ -1,4 +1,3 @@
-import { useCallback, useState } from "react"
 import { $isTableSelection } from "@lexical/table"
 import {
   $isRangeSelection,
@@ -12,6 +11,7 @@ import {
   StrikethroughIcon,
   UnderlineIcon,
 } from "lucide-react"
+import { useCallback, useState } from "react"
 
 import { useToolbarContext } from "@/components/editor/context/toolbar-context"
 import { useUpdateToolbarHandler } from "@/components/editor/editor-hooks/use-update-toolbar"

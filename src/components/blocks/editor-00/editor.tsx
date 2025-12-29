@@ -1,17 +1,17 @@
+import { $generateHtmlFromNodes } from "@lexical/html"
 import {
   type InitialConfigType,
   LexicalComposer,
 } from "@lexical/react/LexicalComposer"
 import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin"
 import type { EditorState, SerializedEditorState } from "lexical"
-import { $generateHtmlFromNodes } from "@lexical/html"
 
 import { editorTheme } from "@/components/editor/themes/editor-theme"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
 
 import { nodes } from "./nodes"
 import { Plugins } from "./plugins"
-import { cn } from "@/lib/utils"
 
 const editorConfig: InitialConfigType = {
   namespace: "Editor",

@@ -4,11 +4,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
 
 import { getTickets, getTicketsOverview } from "@/api/tickets";
+import { useComponentsStore } from "@/stores/components";
 import { useDataTableStore } from "@/stores/datatable-store";
 
 import { ticketsTableColumns } from "./data";
 import TicketsView from "./view";
-import { useComponentsStore } from "@/stores/components";
 
 const Tickets = () => {
     const [tempPriorityFilter, setTempPriorityFilter] = useState<string | null>(null);

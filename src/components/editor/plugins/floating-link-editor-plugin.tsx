@@ -1,4 +1,3 @@
-import { Dispatch, JSX, useCallback, useEffect, useRef, useState } from "react"
 import {
   $createLinkNode,
   $isAutoLinkNode,
@@ -22,6 +21,7 @@ import {
   SELECTION_CHANGE_COMMAND,
 } from "lexical"
 import { Check, Pencil, Trash, X } from "lucide-react"
+import { Dispatch, JSX, useCallback, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
 import { getSelectedNode } from "@/components/editor/utils/get-selected-node"

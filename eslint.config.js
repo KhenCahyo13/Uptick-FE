@@ -10,7 +10,9 @@ export default defineConfig([
     globalIgnores([
         'dist',
         'src/components/ui/**/*.tsx',
-        'src/components/tanstack-form/**/*.tsx'
+        'src/components/tanstack-form/**/*.tsx',
+        'src/components/blocks/**/*.tsx',
+        'src/components/editor/**/*.tsx',
     ]),
     {
         files: ['**/*.{ts,tsx}'],
