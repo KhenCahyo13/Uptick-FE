@@ -72,11 +72,7 @@ authenticatedApi.interceptors.response.use(
             _retry?: boolean;
         };
 
-        if (
-            (status === 401) &&
-            originalRequest &&
-            !originalRequest._retry
-        ) {
+        if (status === 401 && originalRequest && !originalRequest._retry) {
             originalRequest._retry = true;
 
             try {

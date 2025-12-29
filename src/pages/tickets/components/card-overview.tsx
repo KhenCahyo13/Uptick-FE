@@ -1,9 +1,10 @@
-import { memo, type FC } from "react";
+import { type FC,memo } from "react";
 
+import { FallbackAction } from "@/components/fallback/action";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
 import type { TicketCardOverviewProps } from "../types";
 import { TicketCardOverviewSkeleton } from "./skeleton";
-import { FallbackAction } from "@/components/fallback/action";
 
 const TicketCardOverview: FC<TicketCardOverviewProps> = ({
     ticketsOverview,

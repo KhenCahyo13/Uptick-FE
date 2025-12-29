@@ -22,8 +22,10 @@ export const getTickets = async (
     return response.data;
 };
 
-export const getTicketsOverview = async (): Promise<ApiBaseResponse<TicketOverview, null, null>> => {
+export const getTicketsOverview = async (): Promise<
+    ApiBaseResponse<TicketOverview, null, null>
+> => {
     const response = await authenticatedApi.get('/tickets/overview');
 
     return response.data;
-}
+};
