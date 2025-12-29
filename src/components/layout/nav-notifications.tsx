@@ -11,6 +11,7 @@ import { Badge } from "../ui/badge";
 import { getPriorityBadgeClass, getPriorityIconColor, getPriorityLabel } from "@/lib/notification";
 import { cn } from "@/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
+import { useComponentsStore } from "@/stores/components";
 
 const NotificationSkeleton = () => (
     Array.from({ length: 5 }).map((_, index) => ((
@@ -28,6 +29,7 @@ const NotificationSkeleton = () => (
 
 export const NavNotifications = () => {
     const navigate = useNavigate();
+    const { setOpenNotificationsSheet } = useComponentsStore();
 
     const { data: notifications, isLoading: isNotificationsLoading, isError: isNotificationsError, refetch: refetchNotifications } = useQuery({
         queryKey: ['notifications'],
@@ -110,7 +112,7 @@ export const NavNotifications = () => {
                 {slicedNotifications && slicedNotifications.length > 0 && (
                     <>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-muted-foreground">
+                        <DropdownMenuItem className="text-muted-foreground" onClick={() => setOpenNotificationsSheet(true)}>
                             <IconList className="text-muted-foreground" />
                             See All
                         </DropdownMenuItem>

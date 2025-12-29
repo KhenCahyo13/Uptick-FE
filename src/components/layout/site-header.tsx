@@ -1,4 +1,4 @@
-import { IconBell, IconSun } from "@tabler/icons-react"
+import { IconSun } from "@tabler/icons-react"
 import { useMatches } from "@tanstack/react-router"
 import { useMemo } from "react"
 

@@ -1,4 +1,4 @@
-import { IconCirclePlusFilled, IconDashboard, IconLock, IconMail, IconTicket, IconUsers } from "@tabler/icons-react"
+import { IconBell, IconCirclePlusFilled, IconDashboard, IconLock, IconMail, IconTicket, IconUsers } from "@tabler/icons-react"
 import { Link, useMatchRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button"
@@ -43,15 +43,15 @@ const navItems = [
 ];
 
 export function NavMain() {
-    const { setOpenCreateTicketSheet } = useComponentsStore();
+    const { setOpenCreateTicketSheet, setOpenNotificationsSheet } = useComponentsStore();
     const matchRoute = useMatchRoute();
 
     return (
         <SidebarGroup>
             <SidebarGroupContent className="flex flex-col gap-2">
-                <Can permission="tickets.create">
-                    <SidebarMenu>
-                        <SidebarMenuItem className="flex items-center gap-2">
+                <SidebarMenu>
+                    <SidebarMenuItem className="flex items-center gap-2">
+                        <Can permission="tickets.create">
                             <SidebarMenuButton
                                 tooltip="Quick Create"
                                 className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
@@ -60,17 +60,18 @@ export function NavMain() {
                                 <IconCirclePlusFilled />
                                 <span>Quick Create Ticket</span>
                             </SidebarMenuButton>
-                            <Button
-                                size="icon"
-                                className="size-8 group-data-[collapsible=icon]:opacity-0"
-                                variant="outline"
-                            >
-                                <IconMail />
-                                <span className="sr-only">Inbox</span>
-                            </Button>
-                        </SidebarMenuItem>
-                    </SidebarMenu>
-                </Can>
+                        </Can>
+                        <Button
+                            size="icon"
+                            className="size-8 group-data-[collapsible=icon]:opacity-0"
+                            variant="outline"
+                            onClick={() => setOpenNotificationsSheet(true)}
+                        >
+                            <IconBell />
+                            <span className="sr-only">Notifications</span>
+                        </Button>
+                    </SidebarMenuItem>
+                </SidebarMenu>
                 <SidebarMenu>
                     {navItems.map((item) => {
                         const isActive = matchRoute({
