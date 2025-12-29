@@ -73,7 +73,7 @@ authenticatedApi.interceptors.response.use(
         };
 
         if (
-            (status === 401 || status === 500) &&
+            (status === 401) &&
             originalRequest &&
             !originalRequest._retry
         ) {

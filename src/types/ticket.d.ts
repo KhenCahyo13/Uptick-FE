@@ -26,3 +26,10 @@ export interface TicketUser {
     created_at: string;
     updated_at: string;
 }
+
+export interface TicketOverview {
+    open: number;
+    in_progress: number;
+    resolved: number;
+    closed: number;
+}

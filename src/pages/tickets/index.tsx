@@ -3,7 +3,7 @@ import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
 
-import { getTickets } from "@/api/tickets";
+import { getTickets, getTicketsOverview } from "@/api/tickets";
 import { useDataTableStore } from "@/stores/datatable-store";
 
 import { ticketsTableColumns } from "./data";
@@ -39,6 +39,11 @@ const Tickets = () => {
         ),
     });
 
+    const { data: ticketsOverview, isLoading: isTicketsOverviewLoading, isError: isTicketsOverviewError, refetch: refetchTicketsOverview } = useQuery({
+        queryKey: ['tickets-overview'],
+        queryFn: () => getTicketsOverview(),
+    })
+
     // eslint-disable-next-line react-hooks/incompatible-library
     const ticketsTable = useReactTable({
         data: tickets?.data || [],
@@ -73,6 +78,12 @@ const Tickets = () => {
     }, [resetDataTable]);
 
     return <TicketsView
+        // Tickets Overview
+        ticketsOverview={ticketsOverview?.data}
+        isTicketsOverviewLoading={isTicketsOverviewLoading}
+        isTicketsOverviewError={isTicketsOverviewError}
+        refetchTicketsOverview={refetchTicketsOverview}
+        // Tickets
         paginaton={tickets?.meta}
         ticketsTable={ticketsTable}
         tempPriorityFilter={tempPriorityFilter}

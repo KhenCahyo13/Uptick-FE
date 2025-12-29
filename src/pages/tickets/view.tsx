@@ -7,6 +7,12 @@ import TicketsDataTable from "./components/data-table";
 import type { TicketsViewProps } from "./types";
 
 const TicketsView: FC<TicketsViewProps> = ({
+    // Tickets Overview
+    ticketsOverview,
+    isTicketsOverviewLoading,
+    isTicketsOverviewError,
+    refetchTicketsOverview,
+    // Tickets
     paginaton,
     ticketsTable,
     tempPriorityFilter,
@@ -21,7 +27,12 @@ const TicketsView: FC<TicketsViewProps> = ({
 }) => (
     <ContentLayout>
         {/* Data Overview */}
-        <TicketCardOverview />
+        <TicketCardOverview
+            ticketsOverview={ticketsOverview}
+            isTicketsOverviewLoading={isTicketsOverviewLoading}
+            isTicketsOverviewError={isTicketsOverviewError}
+            refetchTicketsOverview={refetchTicketsOverview}
+        />
         {/* Table */}
         <TicketsDataTable
             paginaton={paginaton}

@@ -31,7 +31,7 @@ const TicketsDataTable: FC<TicketsDataTableProps> = ({
             title="Tickets Data"
             filtersContent={
                 <>
-                    <div className="flex flex-col gap-y-4">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <Field>
                             <FieldLabel>Priority</FieldLabel>
                             <Select

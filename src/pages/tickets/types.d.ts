@@ -1,7 +1,7 @@
 import type { Table } from "@tanstack/react-table";
 
 import type { ApiPagination } from "@/types/api";
-import type { Ticket } from "@/types/ticket";
+import type { Ticket, TicketOverview } from "@/types/ticket";
 
 export interface TicketsDataTableProps {
     paginaton: ApiPagination | undefined;
@@ -17,4 +17,11 @@ export interface TicketsDataTableProps {
     handleResetFilters: () => void;
 }
 
-export type TicketsViewProps = TicketsDataTableProps;
+export interface TicketCardOverviewProps {
+    ticketsOverview: TicketOverview | undefined;
+    isTicketsOverviewLoading: boolean;
+    isTicketsOverviewError: boolean;
+    refetchTicketsOverview: () => void;
+}
+
+export type TicketsViewProps = TicketCardOverviewProps & TicketsDataTableProps;
