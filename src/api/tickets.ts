@@ -1,3 +1,4 @@
+import type { CreateTicketFormValues } from '@/components/layout/create-ticket-sheet';
 import { authenticatedApi } from '@/lib/axios';
 import type { ApiBaseResponse, ApiPagination } from '@/types/api';
 import type { Ticket, TicketOverview } from '@/types/ticket';
@@ -29,3 +30,24 @@ export const getTicketsOverview = async (): Promise<
 
     return response.data;
 };
+
+export const createTicket = async(payload: CreateTicketFormValues): Promise<ApiBaseResponse<Ticket, null, null>> => {
+    const formData = new FormData();
+    formData.append('title', payload.title);
+    formData.append('description', payload.description);
+    formData.append('priority', payload.priority);
+    
+    if (payload.attachments) {
+        payload.attachments.forEach((file, index) => {
+            formData.append(`attachments[${index}]`, file);
+        });
+    }
+
+    const response = await authenticatedApi.post('/tickets', formData, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
+    });
+
+    return response.data;
+}

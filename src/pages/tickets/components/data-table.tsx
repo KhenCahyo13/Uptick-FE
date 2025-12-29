@@ -19,6 +19,7 @@ const TicketsDataTable: FC<TicketsDataTableProps> = ({
     tempStatusFilter,
     isTicketsLoading,
     isTicketsError,
+    setOpenCreateTicketSheet,
     setTempPriorityFilter,
     setTempStatusFilter,
     refetchTickets,
@@ -29,6 +30,7 @@ const TicketsDataTable: FC<TicketsDataTableProps> = ({
         {/* Header */}
         <DataTableHeader
             title="Tickets Data"
+            onAddClick={() => setOpenCreateTicketSheet(true)}
             filtersContent={
                 <>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

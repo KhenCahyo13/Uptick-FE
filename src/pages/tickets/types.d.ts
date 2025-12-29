@@ -10,6 +10,7 @@ export interface TicketsDataTableProps {
     tempStatusFilter: string | null;
     isTicketsLoading: boolean;
     isTicketsError: boolean;
+    setOpenCreateTicketSheet: (value: boolean) => void;
     setTempPriorityFilter: (value: string | null) => void;
     setTempStatusFilter: (value: string | null) => void;
     refetchTickets: () => void;

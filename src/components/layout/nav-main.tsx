@@ -10,6 +10,7 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils";
+import { useComponentsStore } from "@/stores/components";
 
 const navItems = [
     {
@@ -25,6 +26,7 @@ const navItems = [
 ];
 
 export function NavMain() {
+    const { setOpenCreateTicketSheet } = useComponentsStore();
     const matchRoute = useMatchRoute();
 
     return (
@@ -35,6 +37,7 @@ export function NavMain() {
                         <SidebarMenuButton
                             tooltip="Quick Create"
                             className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
+                            onClick={() => setOpenCreateTicketSheet(true)}
                         >
                             <IconCirclePlusFilled />
                             <span>Quick Create Ticket</span>

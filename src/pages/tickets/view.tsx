@@ -7,6 +7,7 @@ import TicketsDataTable from "./components/data-table";
 import type { TicketsViewProps } from "./types";
 
 const TicketsView: FC<TicketsViewProps> = ({
+    setOpenCreateTicketSheet,
     // Tickets Overview
     ticketsOverview,
     isTicketsOverviewLoading,
@@ -41,6 +42,7 @@ const TicketsView: FC<TicketsViewProps> = ({
             tempStatusFilter={tempStatusFilter}
             isTicketsLoading={isTicketsLoading}
             isTicketsError={isTicketsError}
+            setOpenCreateTicketSheet={setOpenCreateTicketSheet}
             setTempPriorityFilter={setTempPriorityFilter}
             setTempStatusFilter={setTempStatusFilter}
             refetchTickets={refetchTickets}

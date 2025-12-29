@@ -1,4 +1,4 @@
-import { IconFilter } from "@tabler/icons-react";
+import { IconFilter, IconPlus } from "@tabler/icons-react";
 import type { FC, ReactNode } from "react";
 
 import { useDataTableStore } from "@/stores/datatable-store";
@@ -12,11 +12,13 @@ import { Separator } from "../ui/separator";
 export interface DataTableHeaderProps {
     title: string;
     filtersContent?: ReactNode;
+    onAddClick?: () => void;
 }
 
 export const DataTableHeader: FC<DataTableHeaderProps> = ({
     title,
-    filtersContent
+    filtersContent,
+    onAddClick
 }) => {
     const { openFiltersDialog, search, limit, filters, setOpenFiltersDialog, setSearch, setLimit } = useDataTableStore();
 
@@ -64,6 +66,12 @@ export const DataTableHeader: FC<DataTableHeaderProps> = ({
                             </DialogContent>
                         </Dialog>
                     </>
+                )}
+                {onAddClick && (
+                    <Button size='sm' onClick={onAddClick}>
+                        <IconPlus />
+                        <span className="hidden md:block">Add New</span>
+                    </Button>
                 )}
             </div>
         </div>

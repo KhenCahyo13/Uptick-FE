@@ -7,6 +7,7 @@ import type { LayoutProps } from "@/types/components"
 import { SidebarInset, SidebarProvider } from "../ui/sidebar"
 import { AppSidebar } from "./app-sidebar"
 import { SiteHeader } from "./site-header"
+import { CreateTicketSheet } from "./create-ticket-sheet"
 
 export const AuthenticatedLayout: FC<LayoutProps> = ({
     children
@@ -31,6 +32,7 @@ export const AuthenticatedLayout: FC<LayoutProps> = ({
         >
             <AppSidebar variant="inset" />
             <SidebarInset>
+                <CreateTicketSheet />
                 <SiteHeader />
                 <div className="flex flex-1 flex-col">
                     <div className="@container/main flex flex-1 flex-col gap-2">

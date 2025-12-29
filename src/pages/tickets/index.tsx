@@ -8,11 +8,13 @@ import { useDataTableStore } from "@/stores/datatable-store";
 
 import { ticketsTableColumns } from "./data";
 import TicketsView from "./view";
+import { useComponentsStore } from "@/stores/components";
 
 const Tickets = () => {
     const [tempPriorityFilter, setTempPriorityFilter] = useState<string | null>(null);
     const [tempStatusFilter, setTempStatusFilter] = useState<string | null>(null);
 
+    const { setOpenCreateTicketSheet } = useComponentsStore();
     const { search, limit, page, filters, setOpenFiltersDialog, setFilters, resetDataTable } = useDataTableStore();
     const [debouncedSearch] = useDebounce(search, 300);
 
@@ -78,6 +80,7 @@ const Tickets = () => {
     }, [resetDataTable]);
 
     return <TicketsView
+        setOpenCreateTicketSheet={setOpenCreateTicketSheet}
         // Tickets Overview
         ticketsOverview={ticketsOverview?.data}
         isTicketsOverviewLoading={isTicketsOverviewLoading}
