@@ -16,6 +16,7 @@ export interface Ticket {
     status_label: TicketStatus;
     assignee?: TicketUser;
     creator?: TicketUser;
+    attachments?: TicketAttachment[];
 }
 
 export interface TicketUser {
@@ -32,4 +33,20 @@ export interface TicketOverview {
     in_progress: number;
     resolved: number;
     closed: number;
+}
+
+export interface TicketAttachment {
+    id: number;
+    name: string;
+    mime: string;
+    size: number;
+    url: string;
+}
+
+export interface TicketComment {
+    id: string;
+    comment: string;
+    creator: TicketUser;
+    created_at: string;
+    updated_at: string;
 }

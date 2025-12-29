@@ -72,7 +72,9 @@ export const NotificationsSheet = () => {
                                     <div className="flex flex-col w-full">
                                         <div className="flex items-center justify-between">
                                             <p className="font-medium text-sm">{notification.notification_data.title}</p>
-                                            <Badge className={getPriorityBadgeClass(notification.notification_data.priority as number)}>{getPriorityLabel(notification.notification_data.priority as number)}</Badge>
+                                            {notification.notification_data.priority && (
+                                                <Badge className={getPriorityBadgeClass(notification.notification_data.priority as number)}>{getPriorityLabel(notification.notification_data.priority as number)}</Badge>
+                                            )}
                                         </div>
                                         <p className="text-sm text-muted-foreground">{notification.notification_data.message}</p>
                                     </div>

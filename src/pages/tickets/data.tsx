@@ -127,6 +127,7 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
         header: 'Actions',
         cell: ({ row }) => {
             const status = row.original.status_label;
+            const creatorId = row.original.created_by;
             const { user } = useAuthStore();
 
             return (
@@ -162,7 +163,7 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
                                 </>
                             )}
 
-                            {(user?.role === 'Customer' || user?.role === 'Admin') && status === 'Open' && (
+                            {(user?.role === 'Customer' || user?.role === 'Admin') && status === 'Open' && user.id === creatorId && (
                                 <>
                                     <Can permission="tickets.update">
                                         <DropdownMenuItem>
