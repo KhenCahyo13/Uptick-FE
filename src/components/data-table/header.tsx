@@ -3,12 +3,12 @@ import type { FC, ReactNode } from "react";
 
 import { useDataTableStore } from "@/stores/datatable-store";
 
+import { Can } from "../permissions/can";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Separator } from "../ui/separator";
-import { Can } from "../permissions/can";
 
 export interface DataTableHeaderProps {
     title: string;

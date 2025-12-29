@@ -1,5 +1,7 @@
-import { useAuthStore } from "@/stores/auth-store";
 import type { FC, ReactNode } from "react";
+
+import { useAuthStore } from "@/stores/auth-store";
+
 import { FallbackImage } from "../fallback/image";
 
 export interface CanProps {

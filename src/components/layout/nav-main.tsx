@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils";
 import { useComponentsStore } from "@/stores/components";
+
 import { Can } from "../permissions/can";
 
 const navItems = [

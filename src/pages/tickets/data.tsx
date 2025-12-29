@@ -1,15 +1,15 @@
+import { IconCheck, IconDots, IconPencil, IconTrash, IconUser, IconX } from "@tabler/icons-react";
 import { type ColumnDef } from "@tanstack/react-table"
 
 import { TtTableCell } from "@/components/data-table/cell";
+import { Can } from "@/components/permissions/can";
 import { Badge } from "@/components/ui/badge";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { formatToLocalDateTime } from "@/lib/datetime";
+import { useAuthStore } from "@/stores/auth-store";
 import type { Ticket } from "@/types/ticket";
 
 import { getPriorityBadgeClass, getStatusBadgeClass } from "./helper";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { IconCheck, IconDots, IconPencil, IconTrash, IconUser, IconX } from "@tabler/icons-react";
-import { useAuthStore } from "@/stores/auth-store";
-import { Can } from "@/components/permissions/can";
 
 export const tabItems = [
     {
