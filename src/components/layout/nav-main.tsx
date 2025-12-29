@@ -76,22 +76,41 @@ export function NavMain() {
                         });
 
                         return (
-                            <Can key={item.title} permission={item.permission!}>
-                                <SidebarMenuItem>
-                                    <SidebarMenuButton
-                                        tooltip={item.title}
-                                        asChild
-                                        className={cn(
-                                            isActive !== false && "bg-primary/10 font-medium"
-                                        )}
-                                    >
-                                        <Link to={item.url}>
-                                            {item.icon && <item.icon />}
-                                            <span>{item.title}</span>
-                                        </Link>
-                                    </SidebarMenuButton>
-                                </SidebarMenuItem>
-                            </Can>
+                            <>
+                                {item.title === 'Dashboard' ? (
+                                    <SidebarMenuItem>
+                                        <SidebarMenuButton
+                                            tooltip={item.title}
+                                            asChild
+                                            className={cn(
+                                                isActive !== false && "bg-primary/10 font-medium"
+                                            )}
+                                        >
+                                            <Link to={item.url}>
+                                                {item.icon && <item.icon />}
+                                                <span>{item.title}</span>
+                                            </Link>
+                                        </SidebarMenuButton>
+                                    </SidebarMenuItem>
+                                ) : (
+                                    <Can key={item.title} permission={item.permission!}>
+                                        <SidebarMenuItem>
+                                            <SidebarMenuButton
+                                                tooltip={item.title}
+                                                asChild
+                                                className={cn(
+                                                    isActive !== false && "bg-primary/10 font-medium"
+                                                )}
+                                            >
+                                                <Link to={item.url}>
+                                                    {item.icon && <item.icon />}
+                                                    <span>{item.title}</span>
+                                                </Link>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    </Can>
+                                )}
+                            </>
                         )
                     })}
                 </SidebarMenu>

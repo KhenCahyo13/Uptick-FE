@@ -162,7 +162,7 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
                                 </>
                             )}
 
-                            {user?.role === 'Customer' && status === 'Open' && (
+                            {(user?.role === 'Customer' || user?.role === 'Admin') && status === 'Open' && (
                                 <>
                                     <Can permission="tickets.update">
                                         <DropdownMenuItem>
