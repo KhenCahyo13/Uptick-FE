@@ -8,16 +8,19 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Separator } from "../ui/separator";
+import { Can } from "../permissions/can";
 
 export interface DataTableHeaderProps {
     title: string;
     filtersContent?: ReactNode;
+    addPermission?: string;
     onAddClick?: () => void;
 }
 
 export const DataTableHeader: FC<DataTableHeaderProps> = ({
     title,
     filtersContent,
+    addPermission,
     onAddClick
 }) => {
     const { openFiltersDialog, search, limit, filters, setOpenFiltersDialog, setSearch, setLimit } = useDataTableStore();
@@ -68,10 +71,12 @@ export const DataTableHeader: FC<DataTableHeaderProps> = ({
                     </>
                 )}
                 {onAddClick && (
-                    <Button size='sm' onClick={onAddClick}>
-                        <IconPlus />
-                        <span className="hidden md:block">Add New</span>
-                    </Button>
+                    <Can permission={addPermission!}>
+                        <Button size='sm' onClick={onAddClick}>
+                            <IconPlus />
+                            <span className="hidden md:block">Add New</span>
+                        </Button>
+                    </Can>
                 )}
             </div>
         </div>

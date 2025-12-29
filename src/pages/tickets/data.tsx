@@ -6,6 +6,10 @@ import { formatToLocalDateTime } from "@/lib/datetime";
 import type { Ticket } from "@/types/ticket";
 
 import { getPriorityBadgeClass, getStatusBadgeClass } from "./helper";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { IconCheck, IconDots, IconPencil, IconTrash, IconUser, IconX } from "@tabler/icons-react";
+import { useAuthStore } from "@/stores/auth-store";
+import { Can } from "@/components/permissions/can";
 
 export const tabItems = [
     {
@@ -114,6 +118,76 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
             return (
                 <div className="py-2">
                     <span>{formatToLocalDateTime(row.original.created_at)}</span>
+                </div>
+            )
+        }
+    },
+    {
+        accessorKey: '#',
+        header: 'Actions',
+        cell: ({ row }) => {
+            const status = row.original.status_label;
+            const { user } = useAuthStore();
+
+            return (
+                <div className="py-2">
+                    <DropdownMenu>
+                        <DropdownMenuTrigger>
+                            <IconDots />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            {user?.role === 'Admin' && status === 'Open' && (
+                                <Can permission="tickets.assign">
+                                    <DropdownMenuItem>
+                                        <IconUser />
+                                        Assign
+                                    </DropdownMenuItem>
+                                </Can>
+                            )}
+
+                            {user?.role === 'Support' && status === 'In Progress' && (
+                                <>
+                                    <Can permission="tickets.update-status">
+                                        <DropdownMenuItem>
+                                            <IconCheck />
+                                            Mark as Resolved
+                                        </DropdownMenuItem>
+                                    </Can>
+                                    <Can permission="tickets.update-status">
+                                        <DropdownMenuItem>
+                                            <IconX />
+                                            Mark as Closed
+                                        </DropdownMenuItem>
+                                    </Can>
+                                </>
+                            )}
+
+                            {user?.role === 'Customer' && status === 'Open' && (
+                                <>
+                                    <Can permission="tickets.update">
+                                        <DropdownMenuItem>
+                                            <IconPencil />
+                                            Update
+                                        </DropdownMenuItem>
+                                    </Can>
+                                    <Can permission="tickets.delete">
+                                        <DropdownMenuItem className="text-destructive">
+                                            <IconTrash className="text-destructive" />
+                                            Delete
+                                        </DropdownMenuItem>
+                                    </Can>
+                                </>
+                            )}
+
+                            {!(user?.role === 'Admin' && status === 'Open') &&
+                                !(user?.role === 'Support' && status === 'In Progress') &&
+                                !(user?.role === 'Customer' && status === 'Open') && (
+                                    <DropdownMenuItem disabled>
+                                        No Actions Available
+                                    </DropdownMenuItem>
+                                )}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 </div>
             )
         }

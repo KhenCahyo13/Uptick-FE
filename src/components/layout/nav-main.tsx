@@ -1,4 +1,4 @@
-import { IconCirclePlusFilled, IconDashboard, IconMail } from "@tabler/icons-react"
+import { IconCirclePlusFilled, IconDashboard, IconLock, IconMail, IconUsers } from "@tabler/icons-react"
 import { Link, useMatchRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button"
@@ -11,17 +11,32 @@ import {
 } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils";
 import { useComponentsStore } from "@/stores/components";
+import { Can } from "../permissions/can";
 
 const navItems = [
     {
         title: "Dashboard",
         url: "/",
         icon: IconDashboard,
+        permission: 'dashboard'
+    },
+    {
+        title: "User",
+        url: "/",
+        icon: IconUsers,
+        permission: 'users.read'
+    },
+    {
+        title: "Role & Permission",
+        url: "/",
+        icon: IconLock,
+        permission: 'roles.read'
     },
     {
         title: "Tickets",
         url: "/tickets",
         icon: IconMail,
+        permission: 'tickets.read'
     },
 ];
 
@@ -60,20 +75,22 @@ export function NavMain() {
                         });
 
                         return (
-                            <SidebarMenuItem key={item.title}>
-                                <SidebarMenuButton
-                                    tooltip={item.title}
-                                    asChild
-                                    className={cn(
-                                        isActive !== false && "bg-primary/10 font-medium"
-                                    )}
-                                >
-                                    <Link to={item.url}>
-                                        {item.icon && <item.icon />}
-                                        <span>{item.title}</span>
-                                    </Link>
-                                </SidebarMenuButton>
-                            </SidebarMenuItem>
+                            <Can key={item.title} permission={item.permission!}>
+                                <SidebarMenuItem>
+                                    <SidebarMenuButton
+                                        tooltip={item.title}
+                                        asChild
+                                        className={cn(
+                                            isActive !== false && "bg-primary/10 font-medium"
+                                        )}
+                                    >
+                                        <Link to={item.url}>
+                                            {item.icon && <item.icon />}
+                                            <span>{item.title}</span>
+                                        </Link>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                            </Can>
                         )
                     })}
                 </SidebarMenu>

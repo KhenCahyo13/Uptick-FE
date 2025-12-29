@@ -30,6 +30,7 @@ const TicketsDataTable: FC<TicketsDataTableProps> = ({
         {/* Header */}
         <DataTableHeader
             title="Tickets Data"
+            addPermission="tickets.create"
             onAddClick={() => setOpenCreateTicketSheet(true)}
             filtersContent={
                 <>
