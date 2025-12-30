@@ -30,7 +30,7 @@ const navItems = [
     },
     {
         title: "Role & Permission",
-        url: "/",
+        url: "/role-permissions",
         icon: IconLock,
         permission: 'roles.read'
     },

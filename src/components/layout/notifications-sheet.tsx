@@ -106,10 +106,12 @@ export const NotificationsSheet = () => {
                                 </div>
                             ))
                         ) : (
-                            <FallbackImage
-                                imagePath="/assets/fallback/empty.svg"
-                                label="No notifications found."
-                            />
+                            <div className="text-sm">
+                                <FallbackImage
+                                    imagePath="/assets/fallback/empty.svg"
+                                    label="No notifications found."
+                                />
+                            </div>
                         )
                     )}
                 </div>

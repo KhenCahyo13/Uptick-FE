@@ -192,14 +192,6 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
                                     </Can>
                                 </>
                             )}
-
-                            {!(user?.role === 'Admin' && status === 'Open') &&
-                                !(user?.role === 'Support' && status === 'In Progress') &&
-                                !(user?.role === 'Customer' && status === 'Open') && (
-                                    <DropdownMenuItem disabled>
-                                        No Actions Available
-                                    </DropdownMenuItem>
-                                )}
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>

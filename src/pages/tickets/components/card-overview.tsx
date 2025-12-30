@@ -28,7 +28,7 @@ const TicketCardOverview: FC<TicketCardOverviewProps> = ({
                     <CardContent>
                         <div className="flex flex-col gap-y-2">
                             <span className="text-3xl font-bold text-blue-600 md:text-4xl">{ticketsOverview?.open}</span>
-                            <CardDescription className="text-normal text-muted-foreground">Number of your open tickets</CardDescription>
+                            <CardDescription className="text-normal text-muted-foreground">Number of open tickets</CardDescription>
                         </div>
                     </CardContent>
                 </Card>
@@ -50,7 +50,7 @@ const TicketCardOverview: FC<TicketCardOverviewProps> = ({
                     <CardContent>
                         <div className="flex flex-col gap-y-2">
                             <span className="text-3xl font-bold text-green-600 md:text-4xl">{ticketsOverview?.resolved}</span>
-                            <CardDescription className="text-normal text-muted-foreground">Number of your resolved tickets</CardDescription>
+                            <CardDescription className="text-normal text-muted-foreground">Number of resolved tickets</CardDescription>
                         </div>
                     </CardContent>
                 </Card>
@@ -61,7 +61,7 @@ const TicketCardOverview: FC<TicketCardOverviewProps> = ({
                     <CardContent>
                         <div className="flex flex-col gap-y-2">
                             <span className="text-3xl font-bold text-red-600 md:text-4xl">{ticketsOverview?.closed}</span>
-                            <CardDescription className="text-normal text-muted-foreground">Number of your closed tickets</CardDescription>
+                            <CardDescription className="text-normal text-muted-foreground">Number of closed tickets</CardDescription>
                         </div>
                     </CardContent>
                 </Card>

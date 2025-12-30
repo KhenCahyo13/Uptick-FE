@@ -1,0 +1,96 @@
+import { IconDots, IconEye } from "@tabler/icons-react";
+import { type ColumnDef } from "@tanstack/react-table"
+import { useNavigate } from "@tanstack/react-router";
+
+import { TtTableCell } from "@/components/data-table/cell";
+import { Can } from "@/components/permissions/can";
+import { Badge } from "@/components/ui/badge";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { formatToLocalDateTime } from "@/lib/datetime";
+import type { Role } from "@/types/role-permissions";
+
+export const rolesTableColumns: ColumnDef<Role>[] = [
+    {
+        accessorKey: 'id',
+        header: '#',
+        cell: ({ row }) => {
+            return (
+                <div className="py-2">
+                    <span>{row.index + 1}</span>
+                </div>
+            )
+        }
+    },
+    {
+        accessorKey: 'name',
+        header: 'Name',
+        cell: ({ row }) => {
+            return (
+                <TtTableCell>
+                    <span>{row.original.name}</span>
+                </TtTableCell>
+            )
+        }
+    },
+    {
+        accessorKey: 'permissions_count',
+        header: 'Permissions Count',
+        cell: ({ row }) => {
+            return (
+                <TtTableCell>
+                    <Badge variant="secondary">{row.original.permissions_count} Permissions</Badge>
+                </TtTableCell>
+            )
+        }
+    },
+    {
+        accessorKey: 'created_at',
+        header: 'Created At',
+        cell: ({ row }) => {
+            return (
+                <TtTableCell>
+                    <span>{row.original.created_at ? formatToLocalDateTime(row.original.created_at) : '-'}</span>
+                </TtTableCell>
+            )
+        }
+    },
+    {
+        accessorKey: 'updated_at',
+        header: 'Updated At',
+        cell: ({ row }) => {
+            return (
+                <TtTableCell>
+                    <span>{row.original.updated_at ? formatToLocalDateTime(row.original.updated_at) : '-'}</span>
+                </TtTableCell>
+            )
+        }
+    },
+    {
+        accessorKey: 'actions',
+        header: 'Actions',
+        cell: ({ row }) => {
+            const navigate = useNavigate();
+
+            return (
+                <TtTableCell>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger>
+                            <IconDots className="size-5 text-muted-foreground" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            <Can permission="roles.read">
+                                <DropdownMenuItem
+                                    className="cursor-pointer gap-2"
+                                    onClick={() => navigate({ to: `/role-permissions/${row.original.uuid}` })}
+                                >
+                                    <IconEye size={18} />
+                                    <span>Details</span>
+                                </DropdownMenuItem>
+                            </Can>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </TtTableCell>
+            )
+        }
+    }
+];

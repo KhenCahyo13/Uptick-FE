@@ -15,7 +15,6 @@ import { useComponentsStore } from "@/stores/components";
 import { useAuthStore } from "@/stores/auth-store";
 import { useNotificationSocket } from "@/hooks/use-notification-socket";
 import { markNotificationAsRead } from "@/api/notifications";
-import { toast } from "sonner";
 
 const NotificationSkeleton = () => (
     Array.from({ length: 5 }).map((_, index) => ((

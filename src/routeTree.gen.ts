@@ -13,6 +13,7 @@ import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)
 import { Route as authenticatedIndexRouteImport } from './routes/(authenticated)/index'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authenticatedTicketsIndexRouteImport } from './routes/(authenticated)/tickets/index'
+import { Route as authenticatedRolePermissionsIndexRouteImport } from './routes/(authenticated)/role-permissions/index'
 import { Route as authenticatedTicketsTicketIdRouteImport } from './routes/(authenticated)/tickets/$ticketId'
 
 const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
@@ -35,6 +36,12 @@ const authenticatedTicketsIndexRoute =
     path: '/tickets/',
     getParentRoute: () => authenticatedRouteRoute,
   } as any)
+const authenticatedRolePermissionsIndexRoute =
+  authenticatedRolePermissionsIndexRouteImport.update({
+    id: '/role-permissions/',
+    path: '/role-permissions/',
+    getParentRoute: () => authenticatedRouteRoute,
+  } as any)
 const authenticatedTicketsTicketIdRoute =
   authenticatedTicketsTicketIdRouteImport.update({
     id: '/tickets/$ticketId',
@@ -46,12 +53,14 @@ export interface FileRoutesByFullPath {
   '/login': typeof authLoginRoute
   '/': typeof authenticatedIndexRoute
   '/tickets/$ticketId': typeof authenticatedTicketsTicketIdRoute
+  '/role-permissions': typeof authenticatedRolePermissionsIndexRoute
   '/tickets': typeof authenticatedTicketsIndexRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof authLoginRoute
   '/': typeof authenticatedIndexRoute
   '/tickets/$ticketId': typeof authenticatedTicketsTicketIdRoute
+  '/role-permissions': typeof authenticatedRolePermissionsIndexRoute
   '/tickets': typeof authenticatedTicketsIndexRoute
 }
 export interface FileRoutesById {
@@ -60,19 +69,26 @@ export interface FileRoutesById {
   '/(auth)/login': typeof authLoginRoute
   '/(authenticated)/': typeof authenticatedIndexRoute
   '/(authenticated)/tickets/$ticketId': typeof authenticatedTicketsTicketIdRoute
+  '/(authenticated)/role-permissions/': typeof authenticatedRolePermissionsIndexRoute
   '/(authenticated)/tickets/': typeof authenticatedTicketsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/login' | '/' | '/tickets/$ticketId' | '/tickets'
+  fullPaths:
+    | '/login'
+    | '/'
+    | '/tickets/$ticketId'
+    | '/role-permissions'
+    | '/tickets'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/' | '/tickets/$ticketId' | '/tickets'
+  to: '/login' | '/' | '/tickets/$ticketId' | '/role-permissions' | '/tickets'
   id:
     | '__root__'
     | '/(authenticated)'
     | '/(auth)/login'
     | '/(authenticated)/'
     | '/(authenticated)/tickets/$ticketId'
+    | '/(authenticated)/role-permissions/'
     | '/(authenticated)/tickets/'
   fileRoutesById: FileRoutesById
 }
@@ -111,6 +127,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedTicketsIndexRouteImport
       parentRoute: typeof authenticatedRouteRoute
     }
+    '/(authenticated)/role-permissions/': {
+      id: '/(authenticated)/role-permissions/'
+      path: '/role-permissions'
+      fullPath: '/role-permissions'
+      preLoaderRoute: typeof authenticatedRolePermissionsIndexRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
     '/(authenticated)/tickets/$ticketId': {
       id: '/(authenticated)/tickets/$ticketId'
       path: '/tickets/$ticketId'
@@ -124,12 +147,15 @@ declare module '@tanstack/react-router' {
 interface authenticatedRouteRouteChildren {
   authenticatedIndexRoute: typeof authenticatedIndexRoute
   authenticatedTicketsTicketIdRoute: typeof authenticatedTicketsTicketIdRoute
+  authenticatedRolePermissionsIndexRoute: typeof authenticatedRolePermissionsIndexRoute
   authenticatedTicketsIndexRoute: typeof authenticatedTicketsIndexRoute
 }
 
 const authenticatedRouteRouteChildren: authenticatedRouteRouteChildren = {
   authenticatedIndexRoute: authenticatedIndexRoute,
   authenticatedTicketsTicketIdRoute: authenticatedTicketsTicketIdRoute,
+  authenticatedRolePermissionsIndexRoute:
+    authenticatedRolePermissionsIndexRoute,
   authenticatedTicketsIndexRoute: authenticatedTicketsIndexRoute,
 }
 
