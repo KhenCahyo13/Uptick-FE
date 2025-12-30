@@ -2,7 +2,7 @@ import type { CreateTicketFormValues } from '@/components/layout/create-ticket-s
 import { authenticatedApi } from '@/lib/axios';
 import type { CreateTicketCommentFormValues } from '@/pages/tickets/details/types';
 import type { ApiBaseResponse, ApiPagination } from '@/types/api';
-import type { Ticket, TicketComment, TicketOverview } from '@/types/ticket';
+import type { Ticket, TicketComment, TicketHistory, TicketOverview } from '@/types/ticket';
 
 export const getTickets = async (
     search: string,
@@ -40,6 +40,12 @@ export const getTicketsOverview = async (): Promise<
 
 export const getTicketComments = async (ticketId: string): Promise<ApiBaseResponse<TicketComment[], null, null>> => {
     const response = await authenticatedApi.get(`/tickets/${ticketId}/comments`);
+
+    return response.data;
+}
+
+export const getTicketHistories = async (ticketId: string): Promise<ApiBaseResponse<TicketHistory[], null, null>> => {
+    const response = await authenticatedApi.get(`/tickets/${ticketId}/histories`);
 
     return response.data;
 }

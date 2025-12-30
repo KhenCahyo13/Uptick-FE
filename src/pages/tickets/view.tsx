@@ -4,6 +4,7 @@ import { ContentLayout } from "@/components/layout/content-layout";
 
 import TicketCardOverview from "./components/card-overview";
 import TicketsDataTable from "./components/data-table";
+import TicketHistoriesDialog from "./components/histories-dialog";
 import type { TicketsViewProps } from "./types";
 
 const TicketsView: FC<TicketsViewProps> = ({
@@ -25,31 +26,43 @@ const TicketsView: FC<TicketsViewProps> = ({
     refetchTickets,
     handleApplyFilters,
     handleResetFilters,
+    // Ticket Histories Dialog
+    openTicketHistoriesDialog,
+    setOpenTicketHistoriesDialog,
+    selectedTicketId,
+    setSelectedTicketId,
 }) => (
-    <ContentLayout>
-        {/* Data Overview */}
-        <TicketCardOverview
-            ticketsOverview={ticketsOverview}
-            isTicketsOverviewLoading={isTicketsOverviewLoading}
-            isTicketsOverviewError={isTicketsOverviewError}
-            refetchTicketsOverview={refetchTicketsOverview}
+    <>
+        <ContentLayout>
+            {/* Data Overview */}
+            <TicketCardOverview
+                ticketsOverview={ticketsOverview}
+                isTicketsOverviewLoading={isTicketsOverviewLoading}
+                isTicketsOverviewError={isTicketsOverviewError}
+                refetchTicketsOverview={refetchTicketsOverview}
+            />
+            {/* Table */}
+            <TicketsDataTable
+                paginaton={paginaton}
+                ticketsTable={ticketsTable}
+                tempPriorityFilter={tempPriorityFilter}
+                tempStatusFilter={tempStatusFilter}
+                isTicketsLoading={isTicketsLoading}
+                isTicketsError={isTicketsError}
+                setOpenCreateTicketSheet={setOpenCreateTicketSheet}
+                setTempPriorityFilter={setTempPriorityFilter}
+                setTempStatusFilter={setTempStatusFilter}
+                refetchTickets={refetchTickets}
+                handleApplyFilters={handleApplyFilters}
+                handleResetFilters={handleResetFilters}
+            />
+        </ContentLayout>
+        <TicketHistoriesDialog
+            open={openTicketHistoriesDialog}
+            onOpenChange={setOpenTicketHistoriesDialog}
+            selectedTicketId={selectedTicketId}
         />
-        {/* Table */}
-        <TicketsDataTable
-            paginaton={paginaton}
-            ticketsTable={ticketsTable}
-            tempPriorityFilter={tempPriorityFilter}
-            tempStatusFilter={tempStatusFilter}
-            isTicketsLoading={isTicketsLoading}
-            isTicketsError={isTicketsError}
-            setOpenCreateTicketSheet={setOpenCreateTicketSheet}
-            setTempPriorityFilter={setTempPriorityFilter}
-            setTempStatusFilter={setTempStatusFilter}
-            refetchTickets={refetchTickets}
-            handleApplyFilters={handleApplyFilters}
-            handleResetFilters={handleResetFilters}
-        />
-    </ContentLayout>
+    </>
 );
 
 export default memo(TicketsView);

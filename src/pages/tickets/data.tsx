@@ -1,4 +1,4 @@
-import { IconCheck, IconDots, IconEye, IconPencil, IconTrash, IconUser, IconX } from "@tabler/icons-react";
+import { IconCheck, IconDots, IconEye, IconHistory, IconPencil, IconTrash, IconUser, IconX } from "@tabler/icons-react";
 import { type ColumnDef } from "@tanstack/react-table"
 
 import { TtTableCell } from "@/components/data-table/cell";
@@ -48,6 +48,7 @@ export const statusOptions = [
 export const createTicketsTableColumns = (
     handleMarkAsResolved: (ticketId: string) => void,
     handleMarkAsClosed: (ticketId: string) => void,
+    handleOpenHistoriesDialog: (ticketId: string) => void,
 ): ColumnDef<Ticket>[] => [
     {
         accessorKey: 'id',
@@ -150,6 +151,13 @@ export const createTicketsTableColumns = (
                                 })}>
                                     <IconEye />
                                     Details
+                                </DropdownMenuItem>
+                            </Can>
+
+                            <Can permission="tickets.read">
+                                <DropdownMenuItem onClick={() => handleOpenHistoriesDialog(ticketId)}>
+                                    <IconHistory />
+                                    Histories
                                 </DropdownMenuItem>
                             </Can>
 

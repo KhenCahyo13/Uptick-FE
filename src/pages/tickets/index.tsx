@@ -15,6 +15,8 @@ const Tickets = () => {
     const queryClient = useQueryClient();
     const [tempPriorityFilter, setTempPriorityFilter] = useState<string | null>(null);
     const [tempStatusFilter, setTempStatusFilter] = useState<string | null>(null);
+    const [openTicketHistoriesDialog, setOpenTicketHistoriesDialog] = useState(false);
+    const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
 
     const { setOpenCreateTicketSheet } = useComponentsStore();
     const { search, limit, page, filters, setOpenFiltersDialog, setFilters, resetDataTable } = useDataTableStore();
@@ -110,10 +112,21 @@ const Tickets = () => {
         });
     }, [markAsClosedMutation, queryClient]);
 
-    // eslint-disable-next-line react-hooks/incompatible-library
+    const handleOpenHistoriesDialog = useCallback((ticketId: string) => {
+        setSelectedTicketId(ticketId);
+        setOpenTicketHistoriesDialog(true);
+    }, [setOpenTicketHistoriesDialog, setSelectedTicketId]);
+
+    const handleHistoriesDialogOpenChange = useCallback((value: boolean) => {
+        setOpenTicketHistoriesDialog(value);
+        if (!value) {
+            setSelectedTicketId(null);
+        }
+    }, [setOpenTicketHistoriesDialog, setSelectedTicketId]);
+    
     const ticketsTable = useReactTable({
         data: tickets?.data || [],
-        columns: createTicketsTableColumns(handleMarkAsResolved, handleMarkAsClosed),
+        columns: createTicketsTableColumns(handleMarkAsResolved, handleMarkAsClosed, handleOpenHistoriesDialog),
         getCoreRowModel: getCoreRowModel(),
     });
 
@@ -162,6 +175,11 @@ const Tickets = () => {
         refetchTickets={refetchTickets}
         handleApplyFilters={handleApplyFilters}
         handleResetFilters={handleResetFilters}
+        // Ticket Histories Dialog
+        openTicketHistoriesDialog={openTicketHistoriesDialog}
+        setOpenTicketHistoriesDialog={handleHistoriesDialogOpenChange}
+        selectedTicketId={selectedTicketId}
+        setSelectedTicketId={setSelectedTicketId}
     />;
 };
 

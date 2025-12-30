@@ -25,4 +25,17 @@ export interface TicketCardOverviewProps {
     refetchTicketsOverview: () => void;
 }
 
-export type TicketsViewProps = TicketCardOverviewProps & TicketsDataTableProps;
+export interface TicketHistoriesDialogProps {
+    open: boolean;
+    onOpenChange: (value: boolean) => void;
+    selectedTicketId: string | null;
+}
+
+export interface TicketHistoriesDialogStateProps {
+    openTicketHistoriesDialog: boolean;
+    setOpenTicketHistoriesDialog: (value: boolean) => void;
+    selectedTicketId: string | null;
+    setSelectedTicketId: (id: string | null) => void;
+}
+
+export type TicketsViewProps = TicketCardOverviewProps & TicketsDataTableProps & TicketHistoriesDialogStateProps;

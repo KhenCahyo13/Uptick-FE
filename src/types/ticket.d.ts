@@ -52,3 +52,16 @@ export interface TicketComment {
     created_at: string;
     updated_at: string;
 }
+
+export interface TicketHistory {
+    id: string;
+    log_name: string;
+    description: string;
+    event: string;
+    properties: {
+        old?: Ticket;
+        attributes: Ticket;
+    };
+    created_at: string;
+    causer: TicketUser;
+}
