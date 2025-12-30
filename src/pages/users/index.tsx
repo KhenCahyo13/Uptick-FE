@@ -1,15 +1,17 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
+import { toast } from "sonner";
 
-import { getUsers, getUsersOverview } from "@/api/users";
+import { deleteUser, getUsers, getUsersOverview } from "@/api/users";
 import { useDataTableStore } from "@/stores/datatable-store";
 
 import { createUsersTableColumns } from "./data";
 import UsersView from "./view";
 
 const Users = () => {
+    const queryClient = useQueryClient();
     const { search, limit, page, resetDataTable } = useDataTableStore();
     const [debouncedSearch] = useDebounce(search, 300);
     const [openUserDetailsSheet, setOpenUserDetailsSheet] = useState(false);
@@ -34,6 +36,41 @@ const Users = () => {
         queryKey: ['users-overview'],
         queryFn: () => getUsersOverview(),
     });
+
+    const deleteMutation = useMutation({
+        mutationFn: (uuid: string) => deleteUser(uuid),
+    });
+
+    const handleDeleteUser = (uuid: string) => {
+        toast.warning("Delete this user?", {
+            action: {
+                label: "Delete",
+                onClick: () => {
+                    if (deleteMutation.isPending) return;
+
+                    deleteMutation.mutate(uuid, {
+                        onSuccess: (data) => {
+                            if (data.success) {
+                                queryClient.invalidateQueries({ queryKey: ['users'] });
+                                queryClient.invalidateQueries({ queryKey: ['users-overview'] });
+                                queryClient.invalidateQueries({ queryKey: ['user-details', uuid] });
+                                if (selectedUserUuid === uuid) {
+                                    setSelectedUserUuid(null);
+                                    setOpenUserDetailsSheet(false);
+                                }
+                                toast.success(data.message);
+                            } else {
+                                toast.error(data.message);
+                            }
+                        },
+                        onError: () => {
+                            toast.error("Failed to delete user. Please try again.");
+                        }
+                    });
+                }
+            }
+        });
+    };
     
     const usersTable = useReactTable({
         data: users?.data || [],
@@ -41,7 +78,8 @@ const Users = () => {
             setSelectedUserUuid, 
             setOpenUserDetailsSheet, 
             setOpenUserCreateUpdateSheet,
-            setUserSheetMode
+            setUserSheetMode,
+            handleDeleteUser
         ),
         getCoreRowModel: getCoreRowModel(),
     });

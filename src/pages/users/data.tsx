@@ -1,4 +1,4 @@
-import { IconDots, IconEdit, IconEye } from "@tabler/icons-react";
+import { IconDots, IconEdit, IconEye, IconTrash } from "@tabler/icons-react";
 import { type ColumnDef } from "@tanstack/react-table"
 
 import { TtTableCell } from "@/components/data-table/cell";
@@ -13,6 +13,7 @@ export const createUsersTableColumns = (
     setOpenUserDetailsSheet: (value: boolean) => void,
     setOpenUserCreateUpdateSheet: (value: boolean) => void,
     setUserSheetMode: (mode: 'create' | 'update') => void,
+    handleDeleteUser: (uuid: string) => void,
 ): ColumnDef<User>[] => [
     {
         accessorKey: 'id',
@@ -75,6 +76,10 @@ export const createUsersTableColumns = (
                 setOpenUserCreateUpdateSheet(true);
             };
 
+            const handleDelete = () => {
+                handleDeleteUser(row.original.id);
+            };
+
             return (
                 <TtTableCell>
                     <DropdownMenu>
@@ -98,6 +103,15 @@ export const createUsersTableColumns = (
                                 >
                                     <IconEdit size={18} />
                                     <span>Edit</span>
+                                </DropdownMenuItem>
+                            </Can>
+                            <Can permission="users.delete">
+                                <DropdownMenuItem
+                                    className="cursor-pointer gap-2 text-destructive"
+                                    onClick={handleDelete}
+                                >
+                                    <IconTrash size={18} />
+                                    <span>Delete</span>
                                 </DropdownMenuItem>
                             </Can>
                         </DropdownMenuContent>
