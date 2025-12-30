@@ -2,21 +2,21 @@ import { IconFile, IconFileTypeJpg, IconFileTypePdf } from "@tabler/icons-react"
 
 export const getContainerBackgroundByFileType = (fileType: string) => {
     if (fileType.startsWith('image/')) {
-        return 'bg-blue-100';
+        return 'dark:bg-blue-900 bg-blue-100';
     } else if (fileType === 'application/pdf') {
-        return 'bg-red-100';
+        return 'dark:bg-red-900 bg-red-100';
     } else {
-        return 'bg-gray-100';
+        return 'dark:bg-gray-900 bg-gray-100';
     }
 }
 
 export const getTextColorByFileType = (fileType: string) => {
     if (fileType.startsWith('image/')) {
-        return 'text-blue-800';
+        return 'dark:text-blue-200 text-blue-800';
     } else if (fileType === 'application/pdf') {
-        return 'text-red-800';
+        return 'dark:text-red-200 text-red-800';
     } else {
-        return 'text-gray-800';
+        return 'dark:text-gray-200 text-gray-800';
     }
 }
 

@@ -1,15 +1,17 @@
-import { IconSun } from "@tabler/icons-react"
+import { IconMoon, IconSun } from "@tabler/icons-react"
 import { useMatches } from "@tanstack/react-router"
 import { useMemo } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
+import { useTheme } from "@/hooks/use-theme"
 import { NavNotifications } from "./nav-notifications"
 
 export function SiteHeader() {
     const matches = useMatches();
     const currentMatch = matches[matches.length - 1];
+    const { theme, toggleTheme } = useTheme();
 
     const pageTitle = useMemo(() => {
         const path = currentMatch?.pathname || "/";
@@ -36,8 +38,14 @@ export function SiteHeader() {
                 <h1 className="font-medium text-primary">{pageTitle}</h1>
                 <div className="ml-auto flex items-center gap-2">
                     <NavNotifications />
-                    <Button variant="outline" size="icon">
-                        <IconSun />
+                    <Button
+                        variant="outline"
+                        size="icon"
+                        aria-label="Toggle theme"
+                        aria-pressed={theme === "dark"}
+                        onClick={toggleTheme}
+                    >
+                        {theme === "dark" ? <IconSun /> : <IconMoon />}
                     </Button>
                 </div>
             </div>
