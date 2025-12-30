@@ -2,6 +2,14 @@
 
 Frontend application untuk sistem manajemen tiket built with React.
 
+## Table of Contents
+- [Setup](#setup)
+- [Environment Variables](#environment-variables)
+- [Running the Application](#cara-menjalankan)
+- [Dummy Accounts](#akun-dummy)
+- [Tech Stack](#tech-stack)
+- [Core Libraries](#core-libraries)
+
 ## Setup
 
 ### Prerequisites
@@ -28,7 +36,7 @@ yarn install
 cp .env.example .env
 ```
 
-2. Sesuaikan konfigurasi di `.env.local`:
+2. Sesuaikan konfigurasi di `.env`:
    - **VITE_API_BASE_URL**: Base URL API backend (contoh: `http://localhost:8000/api`)
    - **VITE_REVERB_APP_KEY**: Reverb app key untuk real-time notifications
    - **VITE_REVERB_HOST**: Host Reverb (contoh: `localhost`)
