@@ -1,8 +1,6 @@
 import {
-    IconCreditCard,
     IconDotsVertical,
     IconLogout,
-    IconNotification,
     IconUserCircle,
 } from "@tabler/icons-react"
 import { useMutation } from "@tanstack/react-query"
@@ -31,11 +29,15 @@ import {
     useSidebar,
 } from "@/components/ui/sidebar"
 import { useAuthStore } from "@/stores/auth-store"
+import { useComponentsStore } from "@/stores/components"
 
 export function NavUser() {
     const navigate = useNavigate();
     const { isMobile } = useSidebar()
     const { user, clearAuth } = useAuthStore();
+    const { setOpenAccountDialog } = useComponentsStore();
+
+    const initials = user?.name ? user.name.slice(0, 2).toUpperCase() : "--";
 
     const logoutMutation = useMutation({
         mutationFn: () => logout(),
@@ -62,7 +64,7 @@ export function NavUser() {
                             className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                         >
                             <Avatar className="h-9 w-9 rounded-md">
-                                <AvatarFallback className="rounded-md bg-primary text-white font-medium">{user?.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                                <AvatarFallback className="rounded-md bg-primary text-white font-medium">{initials}</AvatarFallback>
                             </Avatar>
                             <div className="grid flex-1 text-left text-sm leading-tight">
                                 <span className="truncate font-medium">{user?.name}</span>
@@ -82,7 +84,7 @@ export function NavUser() {
                         <DropdownMenuLabel className="p-0 font-normal">
                             <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                                 <Avatar className="h-9 w-9 rounded-md">
-                                    <AvatarFallback className="rounded-md bg-primary text-white font-medium">{user?.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                                    <AvatarFallback className="rounded-md bg-primary text-white font-medium">{initials}</AvatarFallback>
                                 </Avatar>
                                 <div className="grid flex-1 text-left text-sm leading-tight">
                                     <span className="truncate font-medium">{user?.name}</span>
@@ -94,17 +96,9 @@ export function NavUser() {
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
                         <DropdownMenuGroup>
-                            <DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setOpenAccountDialog(true)}>
                                 <IconUserCircle />
                                 Account
-                            </DropdownMenuItem>
-                            <DropdownMenuItem>
-                                <IconCreditCard />
-                                Billing
-                            </DropdownMenuItem>
-                            <DropdownMenuItem>
-                                <IconNotification />
-                                Notifications
                             </DropdownMenuItem>
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />

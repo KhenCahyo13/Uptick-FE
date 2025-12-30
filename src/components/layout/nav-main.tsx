@@ -1,7 +1,5 @@
 import { IconBell, IconCirclePlusFilled, IconDashboard, IconLock, IconMail, IconTicket, IconUsers } from "@tabler/icons-react"
 import { Link, useMatchRoute } from "@tanstack/react-router";
-
-import { Button } from "@/components/ui/button"
 import {
     SidebarGroup,
     SidebarGroupContent,
@@ -37,7 +35,7 @@ const navItems = [
 ];
 
 export function NavMain() {
-    const { setOpenCreateTicketSheet, setOpenNotificationsSheet } = useComponentsStore();
+    const { setOpenCreateTicketSheet } = useComponentsStore();
     const matchRoute = useMatchRoute();
 
     return (
@@ -55,15 +53,6 @@ export function NavMain() {
                                 <span>Quick Create Ticket</span>
                             </SidebarMenuButton>
                         </Can>
-                        <Button
-                            size="icon"
-                            className="size-8 group-data-[collapsible=icon]:opacity-0 flex-1"
-                            variant="outline"
-                            onClick={() => setOpenNotificationsSheet(true)}
-                        >
-                            <IconBell />
-                            <span className="sr-only">Notifications</span>
-                        </Button>
                     </SidebarMenuItem>
                 </SidebarMenu>
                 <SidebarMenu>

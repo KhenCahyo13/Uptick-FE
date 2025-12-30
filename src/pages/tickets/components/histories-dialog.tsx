@@ -32,7 +32,7 @@ const TicketHistoriesDialog: FC<TicketHistoriesDialogProps> = ({
 				<DialogHeader>
 					<div className="flex items-center gap-4">
 						<IconHistory className="size-5 text-primary" />
-						<div className="flex flex-col gap-0.5">
+						<div className="flex flex-col gap-1">
 							<DialogTitle>Ticket Histories</DialogTitle>
 							<DialogDescription>Review all changes made to this ticket.</DialogDescription>
 						</div>
