@@ -46,7 +46,9 @@ export interface TicketAttachment {
 export interface TicketComment {
     id: string;
     comment: string;
-    creator: TicketUser;
+    user_id: string;
+    commentator: TicketUser;
+    attachments?: TicketAttachment[];
     created_at: string;
     updated_at: string;
 }

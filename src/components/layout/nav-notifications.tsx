@@ -8,7 +8,7 @@ import { FallbackImage } from "../fallback/image";
 import { FallbackAction } from "../fallback/action";
 import { Skeleton } from "../ui/skeleton";
 import { Badge } from "../ui/badge";
-import { getPriorityBadgeClass, getPriorityIconColor, getPriorityLabel } from "@/lib/notification";
+import { getPriorityBadgeClass, getPriorityIconColor, getPriorityLabel } from "@/lib/ticket";
 import { cn } from "@/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { useComponentsStore } from "@/stores/components";

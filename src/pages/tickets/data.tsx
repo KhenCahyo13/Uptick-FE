@@ -1,4 +1,4 @@
-import { IconCheck, IconDots, IconPencil, IconTrash, IconUser, IconX } from "@tabler/icons-react";
+import { IconCheck, IconDots, IconEye, IconPencil, IconTrash, IconUser, IconX } from "@tabler/icons-react";
 import { type ColumnDef } from "@tanstack/react-table"
 
 import { TtTableCell } from "@/components/data-table/cell";
@@ -9,7 +9,8 @@ import { formatToLocalDateTime } from "@/lib/datetime";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Ticket } from "@/types/ticket";
 
-import { getPriorityBadgeClass, getStatusBadgeClass } from "@/lib/notification";
+import { getPriorityBadgeClass, getStatusBadgeClass } from "@/lib/ticket";
+import { useNavigate } from "@tanstack/react-router";
 
 export const tabItems = [
     {
@@ -126,17 +127,29 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
         accessorKey: 'actions',
         header: 'Actions',
         cell: ({ row }) => {
+            const navigate = useNavigate();
+            const { user } = useAuthStore();
+
             const status = row.original.status_label;
             const creatorId = row.original.created_by;
-            const { user } = useAuthStore();
 
             return (
                 <div className="py-2">
                     <DropdownMenu>
                         <DropdownMenuTrigger>
-                            <IconDots />
+                            <IconDots className="text-muted-foreground size-5" />
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent>
+                        <DropdownMenuContent align="end">
+                            <Can permission="tickets.read">
+                                <DropdownMenuItem onClick={() => navigate({
+                                    to: '/tickets/$ticketId',
+                                    params: { ticketId: row.original.id }
+                                })}>
+                                    <IconEye />
+                                    Details
+                                </DropdownMenuItem>
+                            </Can>
+
                             {user?.role === 'Admin' && status === 'Open' && (
                                 <Can permission="tickets.assign">
                                     <DropdownMenuItem>

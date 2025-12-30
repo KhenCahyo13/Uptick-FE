@@ -12,7 +12,6 @@ export interface DataTableBodyProps<TTable> {
     refetchData: () => void;
     fallbackMessage?: string;
     loaderMessage?: string;
-    onRowClick?: () => void;
 }
 
 export const DataTableBody = <TTable,>({
@@ -22,7 +21,6 @@ export const DataTableBody = <TTable,>({
     refetchData,
     fallbackMessage = "Data not found.",
     loaderMessage = "Loading data...",
-    onRowClick
 }: DataTableBodyProps<TTable>) => (
     <Table>
         <TableHeader>
@@ -65,7 +63,6 @@ export const DataTableBody = <TTable,>({
                             <TableRow
                                 key={row.id}
                                 data-state={row.getIsSelected() && "selected"}
-                                onClick={onRowClick}
                             >
                                 {row.getVisibleCells().map((cell) => (
                                     <TableCell key={cell.id}>
