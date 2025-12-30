@@ -43,6 +43,7 @@ const Login = () => {
 
     return <LoginView
         form={form}
+        isLoginLoading={mutation.isPending}
     />;
 };
 

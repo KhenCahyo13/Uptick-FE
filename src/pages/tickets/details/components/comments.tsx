@@ -27,7 +27,9 @@ const TicketComments: FC<TicketCommentsProps> = ({
                     ))}
                 </div>
             ) : (
-                <FallbackImage label="No comments found for this ticket." />
+                <div className="text-sm">
+                    <FallbackImage imagePath="/assets/fallback/empty.svg" label="No comments found for this ticket." />
+                </div>
             )
         )}
     </div>
@@ -38,7 +40,7 @@ const TicketCommentItem: FC<TicketCommentItemProps> = ({
 }) => (
     <div className="flex gap-x-2">
         <Avatar className="w-10 h-10">
-            <AvatarFallback className="bg-primary text-white font-medium">{comment.commentator.name.slice(0, 2)}</AvatarFallback>
+            <AvatarFallback className="bg-primary text-white font-medium">{comment.commentator.name.slice(0, 2).toUpperCase()}</AvatarFallback>
         </Avatar>
         <div className="px-4 py-3 rounded-md rounded-tl-none bg-muted w-full flex flex-col gap-y-2">
             <div className="flex items-center justify-between">

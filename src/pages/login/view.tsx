@@ -13,6 +13,7 @@ import type { LoginViewProps } from "./types"
 
 const LoginView: FC<LoginViewProps> = ({
     form,
+    isLoginLoading
 }) => {
     return (
         <div className="bg-primary flex min-h-svh flex-col items-center justify-center p-6 md:p-10">
@@ -50,7 +51,7 @@ const LoginView: FC<LoginViewProps> = ({
                                         label="Password"
                                         placeholder="Enter your password"
                                     />
-                                    <Button type="submit">Login</Button>
+                                    <Button type="submit" disabled={isLoginLoading}>Login</Button>
                                     <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">Or continue with</FieldSeparator>
                                     <Button variant="outline" type="button">
                                         <img src="/assets/logos/google.png" alt="Google Logo" className="w-6" />

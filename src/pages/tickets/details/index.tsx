@@ -1,10 +1,15 @@
 import { useParams } from "@tanstack/react-router";
 import TicketDetailsView from "./view"
-import { useQuery } from "@tanstack/react-query";
-import { getTicketComments, getTicketDetails } from "@/api/tickets";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createTicketComment, getTicketComments, getTicketDetails } from "@/api/tickets";
 import { FallbackAction } from "@/components/fallback/action";
+import type { CreateTicketCommentFormValues } from "./types";
+import { useForm } from "@tanstack/react-form";
+import { createTicketCommentFormDefaultValues, createTicketCommentFormSchema } from "./schema";
+import { toast } from "sonner";
 
 const TicketDetails = () => {
+    const queryClient = useQueryClient();
     const { ticketId } = useParams({ from: '/(authenticated)/tickets/$ticketId' });
 
     const { data: ticket, isLoading: isTicketLoading, isError: isTicketError, refetch: refetchTicket } = useQuery({
@@ -17,6 +22,33 @@ const TicketDetails = () => {
         queryKey: ['ticket-comments', ticketId],
         queryFn: () => getTicketComments(ticketId),
         enabled: !!ticketId,
+    })
+
+    const createTicketCommentMutation = useMutation({
+        mutationFn: (payload: CreateTicketCommentFormValues) => createTicketComment(ticketId!, payload),
+    });
+
+    const createTicketCommentForm = useForm({
+        defaultValues: createTicketCommentFormDefaultValues,
+        validators: {
+            onSubmit: createTicketCommentFormSchema
+        },
+        onSubmit: async ({ value }) => {
+            createTicketCommentMutation.mutate(value, {
+                onSuccess: (data) => {
+                    if (data.success) {
+                        queryClient.invalidateQueries({ queryKey: ['ticket-comments', ticketId] });
+                        toast.success(data.message);
+                        createTicketCommentForm.reset();
+                    } else {
+                        toast.error(data.message);
+                    }
+                },
+                onError: () => {
+                    toast.error("Failed to create comment. Please try again.");
+                }
+            })
+        }
     })
 
     if (isTicketError || isCommentsError) {
@@ -33,8 +65,10 @@ const TicketDetails = () => {
     return <TicketDetailsView
         ticket={ticket?.data}
         comments={comments?.data}
+        form={createTicketCommentForm}
         isTicketLoading={isTicketLoading}
         isCommentsLoading={isCommentsLoading}
+        isCreateCommentLoading={createTicketCommentMutation.isPending}
     />;
 };
 

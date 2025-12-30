@@ -1,4 +1,4 @@
-import type { EditorState, SerializedEditorState } from "lexical";
+import type { SerializedEditorState } from "lexical";
 
 import { Field, FieldError, FieldLabel } from "../ui/field";
 import { Editor } from "../blocks/editor-00/editor";

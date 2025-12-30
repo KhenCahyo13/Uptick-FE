@@ -1,4 +1,8 @@
 import type { Ticket, TicketComment } from "@/types/ticket";
+import type z from "zod";
+import type { createTicketCommentFormSchema } from "./schema";
+
+export type CreateTicketCommentFormValues = z.infer<typeof createTicketCommentFormSchema>;
 
 export interface TicketDetailsInformationProps {
     ticket: Ticket | undefined;
@@ -14,4 +18,9 @@ export interface TicketCommentItemProps {
     comment: TicketComment;
 }
 
-export type TicketDetailsViewProps = TicketDetailsInformationProps & TicketCommentsProps;
+export interface CreateTicketCommentFormProps {
+    form : ReturnType<typeof import("@tanstack/react-form").useForm<CreateTicketCommentFormValues>>;
+    isCreateCommentLoading: boolean;
+}
+
+export type TicketDetailsViewProps = TicketDetailsInformationProps & TicketCommentsProps & CreateTicketCommentFormProps;
