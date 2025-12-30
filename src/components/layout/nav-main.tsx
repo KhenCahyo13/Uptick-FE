@@ -17,12 +17,6 @@ import { Fragment } from "react/jsx-runtime";
 
 const navItems = [
     {
-        title: "Dashboard",
-        url: "/",
-        icon: IconDashboard,
-        permission: 'dashboard'
-    },
-    {
         title: "User",
         url: "/users",
         icon: IconUsers,
@@ -63,7 +57,7 @@ export function NavMain() {
                         </Can>
                         <Button
                             size="icon"
-                            className="size-8 group-data-[collapsible=icon]:opacity-0"
+                            className="size-8 group-data-[collapsible=icon]:opacity-0 flex-1"
                             variant="outline"
                             onClick={() => setOpenNotificationsSheet(true)}
                         >

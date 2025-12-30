@@ -52,7 +52,7 @@ const TicketCommentItem: FC<TicketCommentItemProps> = ({
             </div>
             <p className="text-sm">{comment.comment}</p>
             {comment.attachments && comment.attachments.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-x-2">
+                <div className="mt-2 flex flex-wrap items-center gap-2">
                     {comment.attachments.map((attachment) => {
                         const IconFileType = getIconByFileType(attachment.mime);
 

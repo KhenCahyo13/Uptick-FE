@@ -28,7 +28,7 @@ const TicketDetailsInformation: FC<TicketDetailsInformationProps> = ({
                 </div>
             </div>
             <Separator />
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-x-2.5">
                     <Avatar className="w-10 h-10">
                         <AvatarFallback className="bg-primary text-white font-medium">{ticket?.creator?.name.slice(0, 2).toUpperCase()}</AvatarFallback>
@@ -38,7 +38,7 @@ const TicketDetailsInformation: FC<TicketDetailsInformationProps> = ({
                         <p className="text-xs text-muted-foreground">{ticket?.creator?.email}</p>
                     </div>
                 </div>
-                <div className="flex flex-col items-end gap-y-1">
+                <div className="flex flex-col items-start gap-y-1 md:items-end">
                     <p className="text-sm text-muted-foreground">{formatToLocalDateTime(ticket?.created_at!)}</p>
                     <Badge className={cn(
                         ticket?.assignee ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
@@ -49,7 +49,7 @@ const TicketDetailsInformation: FC<TicketDetailsInformationProps> = ({
                 <div dangerouslySetInnerHTML={{ __html: ticket?.description || '' }} />
             </div>
             {ticket?.attachments && ticket.attachments.length > 0 && (
-                <div className="flex flex-wrap items-center gap-x-2">
+                <div className="flex flex-wrap items-center gap-2">
                     {ticket.attachments.map((attachment) => {
                         const IconFileType = getIconByFileType(attachment.mime);
 

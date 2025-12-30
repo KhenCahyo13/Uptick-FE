@@ -1,7 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 
-import Dashboard from '@/pages/dashboard';
+import { useEffect } from 'react';
 
 export const Route = createFileRoute('/(authenticated)/')({
-    component: Dashboard,
+    component: () => {
+        const navigate = useNavigate();
+
+        useEffect(() => {
+            navigate({ to: '/tickets' })
+        }, [])
+    },
 });
