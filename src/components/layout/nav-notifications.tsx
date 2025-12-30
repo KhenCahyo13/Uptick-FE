@@ -1,5 +1,5 @@
 import { getNotifications } from "@/api/me"
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { useMemo } from "react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import { Button } from "../ui/button";
@@ -14,6 +14,8 @@ import { useNavigate } from "@tanstack/react-router";
 import { useComponentsStore } from "@/stores/components";
 import { useAuthStore } from "@/stores/auth-store";
 import { useNotificationSocket } from "@/hooks/use-notification-socket";
+import { markNotificationAsRead } from "@/api/notifications";
+import { toast } from "sonner";
 
 const NotificationSkeleton = () => (
     Array.from({ length: 5 }).map((_, index) => ((
@@ -37,6 +39,13 @@ export const NavNotifications = () => {
     const { data: notifications, isLoading: isNotificationsLoading, isError: isNotificationsError, refetch: refetchNotifications } = useQuery({
         queryKey: ['notifications'],
         queryFn: () => getNotifications(),
+    });
+
+    const markAsReadMutation = useMutation({
+        mutationFn: (notificationId: string) => markNotificationAsRead(notificationId),
+        onSuccess: () => {
+            refetchNotifications();
+        }
     });
 
     if (user) {
@@ -79,6 +88,7 @@ export const NavNotifications = () => {
                                     key={notification.id}
                                     onClick={() => {
                                         navigate({ to: notification.notification_data.action_url })
+                                        markAsReadMutation.mutateAsync(notification.id);
                                     }}
                                 >
                                     <div className={cn(

@@ -6,12 +6,15 @@ import { getPriorityBadgeClass, getPriorityIconColor, getPriorityLabel } from "@
 import { Badge } from "../ui/badge"
 import { useComponentsStore } from "@/stores/components"
 import { Skeleton } from "../ui/skeleton"
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { getNotifications } from "@/api/me"
 import { FallbackAction } from "../fallback/action"
 import { FallbackImage } from "../fallback/image"
 import { useAuthStore } from "@/stores/auth-store"
 import { useNotificationSocket } from "@/hooks/use-notification-socket"
+import { bulkReadNotifications, markNotificationAsRead } from "@/api/notifications"
+import { useNavigate } from "@tanstack/react-router"
+import { toast } from "sonner"
 
 const NotificationSkeleton = () => (
     Array.from({ length: 5 }).map((_, index) => ((
@@ -26,12 +29,28 @@ const NotificationSkeleton = () => (
 )
 
 export const NotificationsSheet = () => {
+    const navigate = useNavigate();
     const { user } = useAuthStore();
     const { openNotificationsSheet, setOpenNotificationsSheet } = useComponentsStore();
 
     const { data: notifications, isLoading: isNotificationsLoading, isError: isNotificationsError, refetch: refetchNotifications } = useQuery({
         queryKey: ['notifications'],
         queryFn: () => getNotifications(),
+    });
+
+    const markAsReadMutation = useMutation({
+        mutationFn: (notificationId: string) => markNotificationAsRead(notificationId),
+        onSuccess: () => {
+            refetchNotifications();
+        }
+    });
+
+    const bulkReadMutation = useMutation({
+        mutationFn: () => bulkReadNotifications(),
+        onSuccess: () => {
+            toast.success("All notifications marked as read");
+            refetchNotifications();
+        }
     });
 
     if (user) {
@@ -56,10 +75,17 @@ export const NotificationsSheet = () => {
                     ) : (
                         notifications?.data && notifications.data.length > 0 ? (
                             notifications.data.map((notification) => (
-                                <div key={notification.id} className={cn(
-                                    'flex gap-x-4 hover:bg-accent transition ease-in-out duration-300 px-4 py-2',
-                                    !notification.read_at && 'bg-primary/5'
-                                )}>
+                                <div
+                                    key={notification.id}
+                                    className={cn(
+                                        'flex gap-x-4 hover:bg-accent transition ease-in-out duration-300 px-4 py-2',
+                                        !notification.read_at && 'bg-primary/5'
+                                    )}
+                                    onClick={() => {
+                                        navigate({ to: notification.notification_data.action_url });
+                                        markAsReadMutation.mutateAsync(notification.id);
+                                    }}
+                                >
                                     <div className={cn(
                                         'size-10 rounded-md flex items-center justify-center',
                                         getPriorityBadgeClass(notification.notification_data.priority as number)
@@ -90,7 +116,7 @@ export const NotificationsSheet = () => {
                 </div>
                 {notifications?.data && notifications.data.length > 0 && (
                     <SheetFooter>
-                        <Button>
+                        <Button onClick={() => bulkReadMutation.mutateAsync()}>
                             <IconCheck />
                             Mark All as Read
                         </Button>

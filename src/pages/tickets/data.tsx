@@ -130,6 +130,7 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
             const navigate = useNavigate();
             const { user } = useAuthStore();
 
+            const ticketId = row.original.id;
             const status = row.original.status_label;
             const creatorId = row.original.created_by;
 
@@ -142,8 +143,7 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
                         <DropdownMenuContent align="end">
                             <Can permission="tickets.read">
                                 <DropdownMenuItem onClick={() => navigate({
-                                    to: '/tickets/$ticketId',
-                                    params: { ticketId: row.original.id }
+                                    to: `/tickets/${ticketId}`
                                 })}>
                                     <IconEye />
                                     Details
