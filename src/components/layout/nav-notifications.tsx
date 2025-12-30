@@ -48,9 +48,7 @@ export const NavNotifications = () => {
         }
     });
 
-    if (user) {
-        useNotificationSocket(user.id);
-    }
+    useNotificationSocket(user?.id);
 
     const slicedNotifications = useMemo(() => {
         if (notifications?.data) {

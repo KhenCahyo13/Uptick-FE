@@ -53,9 +53,8 @@ export const NotificationsSheet = () => {
         }
     });
 
-    if (user) {
-        useNotificationSocket(user.id);
-    }
+    useNotificationSocket(user?.id);
+
 
     return (
         <Sheet open={openNotificationsSheet} onOpenChange={setOpenNotificationsSheet}>
