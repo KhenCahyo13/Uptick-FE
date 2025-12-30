@@ -88,3 +88,15 @@ export const createTicketComment = async (
 
     return response.data;
 };
+
+export const markTicketAsResolved = async (ticketId: string): Promise<ApiBaseResponse<Ticket, null, null>> => {
+    const response = await authenticatedApi.post(`/tickets/${ticketId}/mark-as-resolved`);
+
+    return response.data;
+}
+
+export const markTicketAsClosed = async (ticketId: string): Promise<ApiBaseResponse<Ticket, null, null>> => {
+    const response = await authenticatedApi.post(`/tickets/${ticketId}/mark-as-closed`);
+
+    return response.data;
+}

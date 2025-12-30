@@ -1,16 +1,18 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
+import { toast } from "sonner";
 
-import { getTickets, getTicketsOverview } from "@/api/tickets";
+import { getTickets, getTicketsOverview, markTicketAsClosed, markTicketAsResolved } from "@/api/tickets";
 import { useComponentsStore } from "@/stores/components";
 import { useDataTableStore } from "@/stores/datatable-store";
 
-import { ticketsTableColumns } from "./data";
+import { createTicketsTableColumns } from "./data";
 import TicketsView from "./view";
 
 const Tickets = () => {
+    const queryClient = useQueryClient();
     const [tempPriorityFilter, setTempPriorityFilter] = useState<string | null>(null);
     const [tempStatusFilter, setTempStatusFilter] = useState<string | null>(null);
 
@@ -46,10 +48,72 @@ const Tickets = () => {
         queryFn: () => getTicketsOverview(),
     })
 
+    const markAsResolvedMutation = useMutation({
+        mutationFn: (ticketId: string) => markTicketAsResolved(ticketId),
+    });
+
+    const markAsClosedMutation = useMutation({
+        mutationFn: (ticketId: string) => markTicketAsClosed(ticketId),
+    });
+
+    const handleMarkAsResolved = useCallback((ticketId: string) => {
+        toast.warning("Mark this ticket as resolved?", {
+            action: {
+                label: "Mark",
+                onClick: () => {
+                    if (markAsResolvedMutation.isPending) return;
+
+                    markAsResolvedMutation.mutate(ticketId, {
+                        onSuccess: (data) => {
+                            if (data.success) {
+                                queryClient.invalidateQueries({ queryKey: ['tickets'] });
+                                queryClient.invalidateQueries({ queryKey: ['tickets-overview'] });
+                                queryClient.invalidateQueries({ queryKey: ['ticket-details', ticketId] });
+                                toast.success(data.message);
+                            } else {
+                                toast.error(data.message);
+                            }
+                        },
+                        onError: () => {
+                            toast.error("Failed to mark ticket as resolved. Please try again.");
+                        }
+                    });
+                }
+            }
+        });
+    }, [markAsResolvedMutation, queryClient]);
+
+    const handleMarkAsClosed = useCallback((ticketId: string) => {
+        toast.warning("Mark this ticket as closed?", {
+            action: {
+                label: "Mark",
+                onClick: () => {
+                    if (markAsClosedMutation.isPending) return;
+
+                    markAsClosedMutation.mutate(ticketId, {
+                        onSuccess: (data) => {
+                            if (data.success) {
+                                queryClient.invalidateQueries({ queryKey: ['tickets'] });
+                                queryClient.invalidateQueries({ queryKey: ['tickets-overview'] });
+                                queryClient.invalidateQueries({ queryKey: ['ticket-details', ticketId] });
+                                toast.success(data.message);
+                            } else {
+                                toast.error(data.message);
+                            }
+                        },
+                        onError: () => {
+                            toast.error("Failed to mark ticket as closed. Please try again.");
+                        }
+                    });
+                }
+            }
+        });
+    }, [markAsClosedMutation, queryClient]);
+
     // eslint-disable-next-line react-hooks/incompatible-library
     const ticketsTable = useReactTable({
         data: tickets?.data || [],
-        columns: ticketsTableColumns,
+        columns: createTicketsTableColumns(handleMarkAsResolved, handleMarkAsClosed),
         getCoreRowModel: getCoreRowModel(),
     });
 

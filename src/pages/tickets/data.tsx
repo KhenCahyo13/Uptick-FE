@@ -45,7 +45,10 @@ export const statusOptions = [
     { label: 'Closed', value: '4' },
 ];
 
-export const ticketsTableColumns: ColumnDef<Ticket>[] = [
+export const createTicketsTableColumns = (
+    handleMarkAsResolved: (ticketId: string) => void,
+    handleMarkAsClosed: (ticketId: string) => void,
+): ColumnDef<Ticket>[] => [
     {
         accessorKey: 'id',
         header: '#',
@@ -160,20 +163,27 @@ export const ticketsTableColumns: ColumnDef<Ticket>[] = [
                             )}
 
                             {user?.role === 'Support' && status === 'In Progress' && (
-                                <>
-                                    <Can permission="tickets.update-status">
-                                        <DropdownMenuItem>
-                                            <IconCheck />
-                                            Mark as Resolved
-                                        </DropdownMenuItem>
-                                    </Can>
-                                    <Can permission="tickets.update-status">
-                                        <DropdownMenuItem>
-                                            <IconX />
-                                            Mark as Closed
-                                        </DropdownMenuItem>
-                                    </Can>
-                                </>
+                                <Can permission="tickets.update-status">
+                                    <DropdownMenuItem
+                                        className="text-green-600"
+                                        onClick={() => handleMarkAsResolved(ticketId)}
+                                    >
+                                        <IconCheck className="text-green-600" />
+                                        Mark as Resolved
+                                    </DropdownMenuItem>
+                                </Can>
+                            )}
+
+                            {user?.role === 'Customer' && status === 'Resolved' && (
+                                <Can permission="tickets.update-status">
+                                    <DropdownMenuItem
+                                        className="text-destructive"
+                                        onClick={() => handleMarkAsClosed(ticketId)}
+                                    >
+                                        <IconX className="text-destructive" />
+                                        Mark as Closed
+                                    </DropdownMenuItem>
+                                </Can>
                             )}
 
                             {(user?.role === 'Customer' || user?.role === 'Admin') && status === 'Open' && user.id === creatorId && (
