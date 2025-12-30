@@ -1,90 +1,90 @@
-# React + TypeScript + Vite
+# Uptick Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend application untuk sistem manajemen tiket built with React.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Prerequisites
+- Node.js 18+
+- Yarn package manager
 
-## React Compiler
+### Installation
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone repository
+```bash
+git clone <repository-url>
+cd fe
 ```
 
-## API Clients
-
-- **publicApi**: Axios instance without auth header for public endpoints.
-- **authenticatedApi**: Axios instance that attaches the access token and refreshes it automatically on 401.
-
-Usage:
-
-```ts
-import { publicApi, authenticatedApi } from '@/lib/axios'
-
-// Public request
-await publicApi.get('/health')
-
-// Authenticated request
-const me = await authenticatedApi.get('/auth/me')
+2. Install dependencies
+```bash
+yarn install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Environment Variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Copy file `.env.example` menjadi `.env`
+```bash
+cp .env.example .env
 ```
+
+2. Sesuaikan konfigurasi di `.env.local`:
+   - **VITE_API_BASE_URL**: Base URL API backend (contoh: `http://localhost:8000/api`)
+   - **VITE_REVERB_APP_KEY**: Reverb app key untuk real-time notifications
+   - **VITE_REVERB_HOST**: Host Reverb (contoh: `localhost`)
+   - **VITE_REVERB_PORT**: Port Reverb (contoh: `8080`)
+
+## Cara Menjalankan
+
+Development mode dengan hot reload:
+```bash
+yarn dev
+```
+
+Aplikasi akan berjalan di `http://localhost:5173`
+
+## Tech Stack
+
+### ReactJS
+Framework JavaScript untuk membangun user interface dengan component-based architecture, memungkinkan pembuatan UI yang dinamis dan interactive.
+
+### ShadCN UI
+Library komponen UI yang dibangun atas Radix UI dan Tailwind CSS, menyediakan komponen siap pakai dengan styling yang konsisten dan customizable.
+
+### Tanstack Query
+Library untuk state management data async (fetching, caching, updating), menangani loading states, errors, dan background refetching otomatis.
+
+### Tanstack Form
+Framework form management untuk validasi form, state management, dan submission handling dengan support untuk nested fields dan complex validation rules.
+
+### Tanstack Router
+Modern routing library untuk React yang menyediakan type-safe routing, nested routing, dan query parameter management dengan excellent performance.
+
+### Tanstack Table
+Headless UI library untuk membangun data tables dengan features seperti pagination, sorting, filtering, dan column visibility management.
+
+### Zustand
+Lightweight state management library yang sederhana namun powerful, digunakan untuk global state seperti authentication dan user preferences.
+
+## Core Libraries
+
+### Axios
+HTTP client library untuk membuat API requests ke backend dengan interceptor support untuk authentication dan error handling.
+
+### Sonner
+Toast notification library untuk menampilkan success messages, errors, dan user feedback dengan UI yang modern dan smooth animations.
+
+### Zod
+TypeScript-first schema validation library untuk validasi form input dan API responses dengan error messages yang detail.
+
+### Laravel Echo
+Real-time communication library untuk subscribing ke Laravel broadcasting channels, memungkinkan real-time notifications dan updates.
+
+### Pusher JS
+WebSocket service untuk mendukung real-time features, bekerja dengan Laravel Echo untuk live notifications dan data synchronization.
+
+### ESLint
+JavaScript linter yang menganalisis code untuk menemukan bugs, style issues, dan enforcing coding standards consistency.
+
+### Prettier
+Code formatter untuk mengotomasi code formatting, memastikan semua file memiliki style yang konsisten dan readable.
