@@ -1,17 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 
 import { getRoles, getRoleOverview } from "@/api/roles";
 import { useDataTableStore } from "@/stores/datatable-store";
 
-import { rolesTableColumns } from "./data";
+import { createRolesTableColumns } from "./data";
 import RolePermissionsView from "./view";
 
 const RolePermissions = () => {
     const { search, limit, page, resetDataTable } = useDataTableStore();
     const [debouncedSearch] = useDebounce(search, 300);
+    const [openRoleDetailsSheet, setOpenRoleDetailsSheet] = useState(false);
+    const [selectedRoleUuid, setSelectedRoleUuid] = useState<string | null>(null);
 
     const { data: roles, isLoading: isRolesLoading, isError: isRolesError, refetch: refetchRoles } = useQuery({
         queryKey: [
@@ -33,7 +35,7 @@ const RolePermissions = () => {
     
     const rolesTable = useReactTable({
         data: roles?.data || [],
-        columns: rolesTableColumns,
+        columns: createRolesTableColumns(setSelectedRoleUuid, setOpenRoleDetailsSheet),
         getCoreRowModel: getCoreRowModel(),
     });
 
@@ -53,6 +55,10 @@ const RolePermissions = () => {
         isRolesLoading={isRolesLoading}
         isRolesError={isRolesError}
         refetchRoles={refetchRoles}
+        // Role Details Sheet
+        openRoleDetailsSheet={openRoleDetailsSheet}
+        setOpenRoleDetailsSheet={setOpenRoleDetailsSheet}
+        selectedRoleUuid={selectedRoleUuid}
     />;
 };
 

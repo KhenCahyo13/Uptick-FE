@@ -27,9 +27,7 @@ const TicketComments: FC<TicketCommentsProps> = ({
                     ))}
                 </div>
             ) : (
-                <div className="text-sm">
-                    <FallbackImage imagePath="/assets/fallback/empty.svg" label="No comments found for this ticket." />
-                </div>
+                <FallbackImage imagePath="/assets/fallback/empty.svg" label="No comments found for this ticket." />
             )
         )}
     </div>

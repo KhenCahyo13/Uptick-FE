@@ -1,6 +1,5 @@
 import { IconDots, IconEye } from "@tabler/icons-react";
 import { type ColumnDef } from "@tanstack/react-table"
-import { useNavigate } from "@tanstack/react-router";
 
 import { TtTableCell } from "@/components/data-table/cell";
 import { Can } from "@/components/permissions/can";
@@ -9,7 +8,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { formatToLocalDateTime } from "@/lib/datetime";
 import type { Role } from "@/types/role-permissions";
 
-export const rolesTableColumns: ColumnDef<Role>[] = [
+export const createRolesTableColumns = (
+    setSelectedRoleUuid: (uuid: string | null) => void,
+    setOpenRoleDetailsSheet: (value: boolean) => void,
+): ColumnDef<Role>[] => [
     {
         accessorKey: 'id',
         header: '#',
@@ -69,7 +71,10 @@ export const rolesTableColumns: ColumnDef<Role>[] = [
         accessorKey: 'actions',
         header: 'Actions',
         cell: ({ row }) => {
-            const navigate = useNavigate();
+            const handleViewDetails = () => {
+                setSelectedRoleUuid(row.original.uuid);
+                setOpenRoleDetailsSheet(true);
+            };
 
             return (
                 <TtTableCell>
@@ -81,7 +86,7 @@ export const rolesTableColumns: ColumnDef<Role>[] = [
                             <Can permission="roles.read">
                                 <DropdownMenuItem
                                     className="cursor-pointer gap-2"
-                                    onClick={() => navigate({ to: `/role-permissions/${row.original.uuid}` })}
+                                    onClick={handleViewDetails}
                                 >
                                     <IconEye size={18} />
                                     <span>Details</span>

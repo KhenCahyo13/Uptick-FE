@@ -18,4 +18,16 @@ export interface RolePermissionsCardOverviewProps {
     refetchRolesOverview: () => void;
 }
 
-export type RolePermissionsViewProps = RolePermissionsCardOverviewProps & RolePermissionsDataTableProps;
+export interface RoleDetailsSheetProps {
+    open: boolean;
+    onOpenChange: (value: boolean) => void;
+    selectedRoleUuid: string | null;
+}
+
+export interface RoleDetailsSheetStateProps {
+    openRoleDetailsSheet: boolean;
+    setOpenRoleDetailsSheet: (value: boolean) => void;
+    selectedRoleUuid: string | null;
+}
+
+export type RolePermissionsViewProps = RolePermissionsCardOverviewProps & RolePermissionsDataTableProps & RoleDetailsSheetStateProps;

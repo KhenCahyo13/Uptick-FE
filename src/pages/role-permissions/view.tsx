@@ -4,6 +4,7 @@ import { ContentLayout } from "@/components/layout/content-layout";
 
 import RolePermissionsCardOverview from "./components/card-overview";
 import RolePermissionsDataTable from "./components/data-table";
+import { RoleDetailsSheet } from "./components/details-sheet";
 import type { RolePermissionsViewProps } from "./types";
 
 const RolePermissionsView: FC<RolePermissionsViewProps> = ({
@@ -18,24 +19,36 @@ const RolePermissionsView: FC<RolePermissionsViewProps> = ({
     isRolesLoading,
     isRolesError,
     refetchRoles,
+    // Role Details Sheet
+    openRoleDetailsSheet,
+    setOpenRoleDetailsSheet,
+    selectedRoleUuid,
 }) => (
-    <ContentLayout>
-        {/* Data Overview */}
-        <RolePermissionsCardOverview
-            rolesOverview={rolesOverview}
-            isRolesOverviewLoading={isRolesOverviewLoading}
-            isRolesOverviewError={isRolesOverviewError}
-            refetchRolesOverview={refetchRolesOverview}
+    <>
+        <ContentLayout>
+            {/* Data Overview */}
+            <RolePermissionsCardOverview
+                rolesOverview={rolesOverview}
+                isRolesOverviewLoading={isRolesOverviewLoading}
+                isRolesOverviewError={isRolesOverviewError}
+                refetchRolesOverview={refetchRolesOverview}
+            />
+            {/* Table */}
+            <RolePermissionsDataTable
+                pagination={pagination}
+                rolesTable={rolesTable}
+                isRolesLoading={isRolesLoading}
+                isRolesError={isRolesError}
+                refetchRoles={refetchRoles}
+            />
+        </ContentLayout>
+        {/* Role Details Sheet */}
+        <RoleDetailsSheet
+            open={openRoleDetailsSheet}
+            onOpenChange={setOpenRoleDetailsSheet}
+            selectedRoleUuid={selectedRoleUuid}
         />
-        {/* Table */}
-        <RolePermissionsDataTable
-            pagination={pagination}
-            rolesTable={rolesTable}
-            isRolesLoading={isRolesLoading}
-            isRolesError={isRolesError}
-            refetchRoles={refetchRoles}
-        />
-    </ContentLayout>
+    </>
 );
 
 export default memo(RolePermissionsView);

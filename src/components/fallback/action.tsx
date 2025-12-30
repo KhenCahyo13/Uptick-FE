@@ -17,7 +17,7 @@ export const FallbackAction: FC<FallbackActionProps> = ({
     actionLabel = 'Try Again',
     imageClassName,
 }) => (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4 text-sm">
         {imagePath && (
             <img
                 src={imagePath}

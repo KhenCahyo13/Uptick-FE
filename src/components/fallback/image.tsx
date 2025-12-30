@@ -13,7 +13,7 @@ export const FallbackImage: FC<FallbackImageProps> = ({
     label,
     imageClassName
 }) => (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 text-sm">
         {imagePath && (
             <img
                 src={imagePath}
