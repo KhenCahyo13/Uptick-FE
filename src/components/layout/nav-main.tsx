@@ -24,7 +24,7 @@ const navItems = [
     },
     {
         title: "User",
-        url: "/",
+        url: "/users",
         icon: IconUsers,
         permission: 'users.read'
     },

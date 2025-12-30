@@ -5,7 +5,7 @@ import RolePermissions from '@/pages/role-permissions';
 
 export const Route = createFileRoute('/(authenticated)/role-permissions/')({
     component: () => (
-        <Can for='page' permission='tickets.read'>
+        <Can for='page' permission='roles.read'>
             <RolePermissions />
         </Can>
     ),
