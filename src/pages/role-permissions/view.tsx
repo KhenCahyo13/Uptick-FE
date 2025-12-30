@@ -6,6 +6,7 @@ import RolePermissionsCardOverview from "./components/card-overview";
 import RolePermissionsDataTable from "./components/data-table";
 import { RoleDetailsSheet } from "./components/details-sheet";
 import type { RolePermissionsViewProps } from "./types";
+import RoleAssignPermissionsSheet from "./components/assign-sheet";
 
 const RolePermissionsView: FC<RolePermissionsViewProps> = ({
     // Roles Overview
@@ -23,6 +24,10 @@ const RolePermissionsView: FC<RolePermissionsViewProps> = ({
     openRoleDetailsSheet,
     setOpenRoleDetailsSheet,
     selectedRoleUuid,
+    setSelectedRoleUuid,
+    // Role Assign Sheet
+    openRoleAssignSheet,
+    setOpenRoleAssignSheet,
 }) => (
     <>
         <ContentLayout>
@@ -46,6 +51,12 @@ const RolePermissionsView: FC<RolePermissionsViewProps> = ({
         <RoleDetailsSheet
             open={openRoleDetailsSheet}
             onOpenChange={setOpenRoleDetailsSheet}
+            selectedRoleUuid={selectedRoleUuid}
+        />
+        {/* Role Assign Sheet */}
+        <RoleAssignPermissionsSheet
+            open={openRoleAssignSheet}
+            onOpenChange={setOpenRoleAssignSheet}
             selectedRoleUuid={selectedRoleUuid}
         />
     </>

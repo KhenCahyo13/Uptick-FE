@@ -1,4 +1,4 @@
-import { IconDots, IconEye } from "@tabler/icons-react";
+import { IconDots, IconEye, IconLock } from "@tabler/icons-react";
 import { type ColumnDef } from "@tanstack/react-table"
 
 import { TtTableCell } from "@/components/data-table/cell";
@@ -11,6 +11,7 @@ import type { Role } from "@/types/role-permissions";
 export const createRolesTableColumns = (
     setSelectedRoleUuid: (uuid: string | null) => void,
     setOpenRoleDetailsSheet: (value: boolean) => void,
+    setOpenRoleAssignSheet: (value: boolean) => void,
 ): ColumnDef<Role>[] => [
     {
         accessorKey: 'id',
@@ -76,6 +77,11 @@ export const createRolesTableColumns = (
                 setOpenRoleDetailsSheet(true);
             };
 
+            const handleAssignPermissions = () => {
+                setSelectedRoleUuid(row.original.uuid);
+                setOpenRoleAssignSheet(true);
+            };
+
             return (
                 <TtTableCell>
                     <DropdownMenu>
@@ -90,6 +96,15 @@ export const createRolesTableColumns = (
                                 >
                                     <IconEye size={18} />
                                     <span>Details</span>
+                                </DropdownMenuItem>
+                            </Can>
+                            <Can permission="roles.update">
+                                <DropdownMenuItem
+                                    className="cursor-pointer gap-2"
+                                    onClick={handleAssignPermissions}
+                                >
+                                    <IconLock size={18} />
+                                    <span>Assign Permissions</span>
                                 </DropdownMenuItem>
                             </Can>
                         </DropdownMenuContent>

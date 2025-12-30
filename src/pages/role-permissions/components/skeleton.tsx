@@ -35,3 +35,12 @@ export const RoleDetailsSkeleton = () => (
         </div>
     </div>
 );
+
+export const AssignPermissionsSkeleton = () => (
+    <div className="flex flex-col gap-y-4">
+        <div className="flex flex-col gap-y-2">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-10 w-full" />
+        </div>
+    </div>
+);

@@ -13,6 +13,7 @@ const RolePermissions = () => {
     const { search, limit, page, resetDataTable } = useDataTableStore();
     const [debouncedSearch] = useDebounce(search, 300);
     const [openRoleDetailsSheet, setOpenRoleDetailsSheet] = useState(false);
+    const [openRoleAssignSheet, setOpenRoleAssignSheet] = useState(false);
     const [selectedRoleUuid, setSelectedRoleUuid] = useState<string | null>(null);
 
     const { data: roles, isLoading: isRolesLoading, isError: isRolesError, refetch: refetchRoles } = useQuery({
@@ -35,7 +36,7 @@ const RolePermissions = () => {
     
     const rolesTable = useReactTable({
         data: roles?.data || [],
-        columns: createRolesTableColumns(setSelectedRoleUuid, setOpenRoleDetailsSheet),
+        columns: createRolesTableColumns(setSelectedRoleUuid, setOpenRoleDetailsSheet, setOpenRoleAssignSheet),
         getCoreRowModel: getCoreRowModel(),
     });
 
@@ -59,6 +60,10 @@ const RolePermissions = () => {
         openRoleDetailsSheet={openRoleDetailsSheet}
         setOpenRoleDetailsSheet={setOpenRoleDetailsSheet}
         selectedRoleUuid={selectedRoleUuid}
+        setSelectedRoleUuid={setSelectedRoleUuid}
+        // Role Assign Sheet
+        openRoleAssignSheet={openRoleAssignSheet}
+        setOpenRoleAssignSheet={setOpenRoleAssignSheet}
     />;
 };
 
