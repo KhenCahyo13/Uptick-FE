@@ -28,8 +28,7 @@ export const useComponentsStore = create<ComponentsState>((set) => ({
         set({ openNotificationsSheet: value }),
     setOpenRoleDetailsSheet: (value: boolean) =>
         set({ openRoleDetailsSheet: value }),
-    setOpenAccountDialog: (value: boolean) =>
-        set({ openAccountDialog: value }),
+    setOpenAccountDialog: (value: boolean) => set({ openAccountDialog: value }),
     setOpenUpdateAccountDialog: (value: boolean) =>
         set({ openUpdateAccountDialog: value }),
     setSelectedRoleUuid: (uuid: string | null) =>

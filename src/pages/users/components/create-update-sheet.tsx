@@ -1,20 +1,20 @@
-import { type FC, memo, useEffect } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type FC, memo, useEffect } from "react";
 import { toast } from "sonner";
 
-import { createUser, getUserDetails, updateUser } from "@/api/users";
 import { getRoles } from "@/api/roles";
+import { createUser, getUserDetails, updateUser } from "@/api/users";
 import { FallbackAction } from "@/components/fallback/action";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
-import { TfTextInput } from "@/components/tanstack-form/text-input";
 import { TfSelectInput } from "@/components/tanstack-form/select-input";
+import { TfTextInput } from "@/components/tanstack-form/text-input";
+import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
+import { createUserFormDefaultValues, createUserFormSchema, updateUserFormDefaultValues, updateUserFormSchema } from "../schema";
 import type { UserCreateUpdateSheetProps } from "../types";
 import type { CreateUserFormValues, UpdateUserFormValues } from "../types";
-import { createUserFormDefaultValues, createUserFormSchema, updateUserFormDefaultValues, updateUserFormSchema } from "../schema";
 import { UserDetailsSkeleton } from "./skeleton";
 
 const UserCreateUpdateSheet: FC<UserCreateUpdateSheetProps> = ({
@@ -105,14 +105,14 @@ const UserCreateUpdateSheet: FC<UserCreateUpdateSheetProps> = ({
             form.setFieldValue('role', details.data.role);
             form.setFieldValue('password', '');
         }
-    }, [details?.data, isUpdateMode, open]);
+    }, [details?.data, isUpdateMode, open, form]);
 
     // Reset form when switching modes or closing
     useEffect(() => {
         if (!open) {
             form.reset();
         }
-    }, [open, mode]);
+    }, [open, mode, form]);
 
     const roleOptions = (roles?.data || []).map((role) => ({
         label: role.name,

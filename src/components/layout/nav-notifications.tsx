@@ -1,20 +1,21 @@
-import { getNotifications } from "@/api/me"
-import { useMutation, useQuery } from "@tanstack/react-query"
-import { useMemo } from "react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
-import { Button } from "../ui/button";
 import { IconBell, IconList, IconTicket } from "@tabler/icons-react";
-import { FallbackImage } from "../fallback/image";
-import { FallbackAction } from "../fallback/action";
-import { Skeleton } from "../ui/skeleton";
-import { Badge } from "../ui/badge";
+import { useMutation, useQuery } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router";
+
+import { getNotifications } from "@/api/me"
+import { markNotificationAsRead } from "@/api/notifications";
+import { useNotificationSocket } from "@/hooks/use-notification-socket";
 import { getPriorityBadgeClass, getPriorityIconColor, getPriorityLabel } from "@/lib/ticket";
 import { cn } from "@/lib/utils";
-import { useNavigate } from "@tanstack/react-router";
-import { useComponentsStore } from "@/stores/components";
 import { useAuthStore } from "@/stores/auth-store";
-import { useNotificationSocket } from "@/hooks/use-notification-socket";
-import { markNotificationAsRead } from "@/api/notifications";
+import { useComponentsStore } from "@/stores/components";
+
+import { FallbackAction } from "../fallback/action";
+import { FallbackImage } from "../fallback/image";
+import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
+import { Skeleton } from "../ui/skeleton";
 
 const NotificationSkeleton = () => (
     Array.from({ length: 5 }).map((_, index) => ((
@@ -49,11 +50,7 @@ export const NavNotifications = () => {
 
     useNotificationSocket(user?.id);
 
-    const slicedNotifications = useMemo(() => {
-        if (notifications?.data) {
-            return notifications.data.slice(0, 5);
-        }
-    }, [notifications?.data])
+    const slicedNotifications = notifications?.data?.slice(0, 5) ?? [];
 
     return (
         <DropdownMenu>
@@ -77,7 +74,7 @@ export const NavNotifications = () => {
                         />
                     </DropdownMenuItem>
                 ) : (
-                    slicedNotifications && slicedNotifications.length > 0 ? (
+                    slicedNotifications.length > 0 ? (
                         <div className="flex flex-col gap-y-1">
                             {slicedNotifications.map((notification) => (
                                 <DropdownMenuItem
@@ -125,7 +122,7 @@ export const NavNotifications = () => {
                     )
                 )}
 
-                {slicedNotifications && slicedNotifications.length > 0 && (
+                {slicedNotifications.length > 0 && (
                     <>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem className="text-muted-foreground" onClick={() => setOpenNotificationsSheet(true)}>

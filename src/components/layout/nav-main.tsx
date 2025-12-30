@@ -1,5 +1,7 @@
-import { IconBell, IconCirclePlusFilled, IconDashboard, IconLock, IconMail, IconTicket, IconUsers } from "@tabler/icons-react"
+import { IconCirclePlusFilled, IconLock, IconTicket, IconUsers } from "@tabler/icons-react"
 import { Link, useMatchRoute } from "@tanstack/react-router";
+import { Fragment } from "react/jsx-runtime";
+
 import {
     SidebarGroup,
     SidebarGroupContent,
@@ -11,7 +13,6 @@ import { cn } from "@/lib/utils";
 import { useComponentsStore } from "@/stores/components";
 
 import { Can } from "../permissions/can";
-import { Fragment } from "react/jsx-runtime";
 
 const navItems = [
     {

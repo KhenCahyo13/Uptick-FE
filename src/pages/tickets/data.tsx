@@ -6,11 +6,9 @@ import { Can } from "@/components/permissions/can";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { formatToLocalDateTime } from "@/lib/datetime";
-import { useAuthStore } from "@/stores/auth-store";
-import type { Ticket } from "@/types/ticket";
-
 import { getPriorityBadgeClass, getStatusBadgeClass } from "@/lib/ticket";
-import { useNavigate } from "@tanstack/react-router";
+import type { User } from "@/types/auth";
+import type { Ticket } from "@/types/ticket";
 
 export const tabItems = [
     {
@@ -49,6 +47,8 @@ export const createTicketsTableColumns = (
     handleMarkAsResolved: (ticketId: string) => void,
     handleMarkAsClosed: (ticketId: string) => void,
     handleOpenHistoriesDialog: (ticketId: string) => void,
+    navigateToTicket: (path: string) => void,
+    currentUser: User | null,
 ): ColumnDef<Ticket>[] => [
     {
         accessorKey: 'id',
@@ -131,9 +131,6 @@ export const createTicketsTableColumns = (
         accessorKey: 'actions',
         header: 'Actions',
         cell: ({ row }) => {
-            const navigate = useNavigate();
-            const { user } = useAuthStore();
-
             const ticketId = row.original.id;
             const status = row.original.status_label;
             const creatorId = row.original.created_by;
@@ -146,9 +143,7 @@ export const createTicketsTableColumns = (
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             <Can permission="tickets.read">
-                                <DropdownMenuItem onClick={() => navigate({
-                                    to: `/tickets/${ticketId}`
-                                })}>
+                                <DropdownMenuItem onClick={() => navigateToTicket(`/tickets/${ticketId}`)}>
                                     <IconEye />
                                     Details
                                 </DropdownMenuItem>
@@ -161,7 +156,7 @@ export const createTicketsTableColumns = (
                                 </DropdownMenuItem>
                             </Can>
 
-                            {user?.role === 'Admin' && status === 'Open' && (
+                            {currentUser?.role === 'Admin' && status === 'Open' && (
                                 <Can permission="tickets.assign">
                                     <DropdownMenuItem>
                                         <IconUser />
@@ -170,7 +165,7 @@ export const createTicketsTableColumns = (
                                 </Can>
                             )}
 
-                            {user?.role === 'Support' && status === 'In Progress' && (
+                            {currentUser?.role === 'Support' && status === 'In Progress' && (
                                 <Can permission="tickets.update-status">
                                     <DropdownMenuItem
                                         className="text-green-600"
@@ -182,7 +177,7 @@ export const createTicketsTableColumns = (
                                 </Can>
                             )}
 
-                            {user?.role === 'Customer' && status === 'Resolved' && (
+                            {currentUser?.role === 'Customer' && status === 'Resolved' && (
                                 <Can permission="tickets.update-status">
                                     <DropdownMenuItem
                                         className="text-destructive"
@@ -194,7 +189,7 @@ export const createTicketsTableColumns = (
                                 </Can>
                             )}
 
-                            {(user?.role === 'Customer' || user?.role === 'Admin') && status === 'Open' && user.id === creatorId && (
+                            {(currentUser?.role === 'Customer' || currentUser?.role === 'Admin') && status === 'Open' && currentUser?.id === creatorId && (
                                 <>
                                     <Can permission="tickets.update">
                                         <DropdownMenuItem>

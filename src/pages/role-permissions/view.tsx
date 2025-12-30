@@ -2,11 +2,11 @@ import { type FC, memo } from "react";
 
 import { ContentLayout } from "@/components/layout/content-layout";
 
+import RoleAssignPermissionsSheet from "./components/assign-sheet";
 import RolePermissionsCardOverview from "./components/card-overview";
 import RolePermissionsDataTable from "./components/data-table";
 import { RoleDetailsSheet } from "./components/details-sheet";
 import type { RolePermissionsViewProps } from "./types";
-import RoleAssignPermissionsSheet from "./components/assign-sheet";
 
 const RolePermissionsView: FC<RolePermissionsViewProps> = ({
     // Roles Overview
@@ -24,7 +24,6 @@ const RolePermissionsView: FC<RolePermissionsViewProps> = ({
     openRoleDetailsSheet,
     setOpenRoleDetailsSheet,
     selectedRoleUuid,
-    setSelectedRoleUuid,
     // Role Assign Sheet
     openRoleAssignSheet,
     setOpenRoleAssignSheet,

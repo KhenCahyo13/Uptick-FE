@@ -1,12 +1,14 @@
+import { type FC,memo } from "react";
+
+import { FallbackImage } from "@/components/fallback/image";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { memo, type FC } from "react";
-import type { TicketCommentItemProps, TicketCommentsProps } from "../types";
 import { formatToLocalDateTime } from "@/lib/datetime";
-import { cn } from "@/lib/utils";
 import { getContainerBackgroundByFileType, getIconByFileType, getTextColorByFileType } from "@/lib/file-type";
+import { cn } from "@/lib/utils";
+
+import type { TicketCommentItemProps, TicketCommentsProps } from "../types";
 import { TicketCommentsSkeleton } from "./skeleton";
-import { FallbackImage } from "@/components/fallback/image";
 
 const TicketComments: FC<TicketCommentsProps> = ({
     comments,

@@ -5,11 +5,11 @@ import { useAuthStore } from "@/stores/auth-store"
 import type { LayoutProps } from "@/types/components"
 
 import { SidebarInset, SidebarProvider } from "../ui/sidebar"
-import { AppSidebar } from "./app-sidebar"
 import AccountDialog from "./account-dialog"
+import { AppSidebar } from "./app-sidebar"
 import { CreateTicketSheet } from "./create-ticket-sheet"
-import { SiteHeader } from "./site-header"
 import { NotificationsSheet } from "./notifications-sheet"
+import { SiteHeader } from "./site-header"
 import UpdateAccountDialog from "./update-account-dialog"
 
 export const AuthenticatedLayout: FC<LayoutProps> = ({

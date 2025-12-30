@@ -1,14 +1,15 @@
-import Echo from 'laravel-echo'
-import Pusher from 'pusher-js'
-import { authenticatedApi } from './axios'
+import Echo from 'laravel-echo';
+import Pusher from 'pusher-js';
+
+import { authenticatedApi } from './axios';
 
 declare global {
     interface Window {
-        Pusher: typeof Pusher
+        Pusher: typeof Pusher;
     }
 }
 
-window.Pusher = Pusher
+window.Pusher = Pusher;
 
 export const echo = new Echo({
     broadcaster: 'pusher',
@@ -25,15 +26,18 @@ export const echo = new Echo({
     authorizer: (channel) => {
         return {
             authorize: (socketId, callback) => {
-                authenticatedApi.post('/broadcasting/auth', {
-                    socket_id: socketId,
-                    channel_name: channel.name,
-                }).then((response) => {
-                    callback(null, response.data)
-                }).catch((error) => {
-                    callback(error, null)
-                })
+                authenticatedApi
+                    .post('/broadcasting/auth', {
+                        socket_id: socketId,
+                        channel_name: channel.name,
+                    })
+                    .then((response) => {
+                        callback(null, response.data);
+                    })
+                    .catch((error) => {
+                        callback(error, null);
+                    });
             },
-        }
+        };
     },
-})
+});

@@ -2,7 +2,12 @@ import type { CreateTicketFormValues } from '@/components/layout/create-ticket-s
 import { authenticatedApi } from '@/lib/axios';
 import type { CreateTicketCommentFormValues } from '@/pages/tickets/details/types';
 import type { ApiBaseResponse, ApiPagination } from '@/types/api';
-import type { Ticket, TicketComment, TicketHistory, TicketOverview } from '@/types/ticket';
+import type {
+    Ticket,
+    TicketComment,
+    TicketHistory,
+    TicketOverview,
+} from '@/types/ticket';
 
 export const getTickets = async (
     search: string,
@@ -24,11 +29,13 @@ export const getTickets = async (
     return response.data;
 };
 
-export const getTicketDetails = async (ticketId: string): Promise<ApiBaseResponse<Ticket, null, null>> => {
+export const getTicketDetails = async (
+    ticketId: string
+): Promise<ApiBaseResponse<Ticket, null, null>> => {
     const response = await authenticatedApi.get(`/tickets/${ticketId}`);
 
     return response.data;
-}
+};
 
 export const getTicketsOverview = async (): Promise<
     ApiBaseResponse<TicketOverview, null, null>
@@ -38,17 +45,25 @@ export const getTicketsOverview = async (): Promise<
     return response.data;
 };
 
-export const getTicketComments = async (ticketId: string): Promise<ApiBaseResponse<TicketComment[], null, null>> => {
-    const response = await authenticatedApi.get(`/tickets/${ticketId}/comments`);
+export const getTicketComments = async (
+    ticketId: string
+): Promise<ApiBaseResponse<TicketComment[], null, null>> => {
+    const response = await authenticatedApi.get(
+        `/tickets/${ticketId}/comments`
+    );
 
     return response.data;
-}
+};
 
-export const getTicketHistories = async (ticketId: string): Promise<ApiBaseResponse<TicketHistory[], null, null>> => {
-    const response = await authenticatedApi.get(`/tickets/${ticketId}/histories`);
+export const getTicketHistories = async (
+    ticketId: string
+): Promise<ApiBaseResponse<TicketHistory[], null, null>> => {
+    const response = await authenticatedApi.get(
+        `/tickets/${ticketId}/histories`
+    );
 
     return response.data;
-}
+};
 
 export const createTicket = async (
     payload: CreateTicketFormValues
@@ -86,23 +101,35 @@ export const createTicketComment = async (
         });
     }
 
-    const response = await authenticatedApi.post(`/tickets/${ticketId}/comments`, formData, {
-        headers: {
-            'Content-Type': 'multipart/form-data',
-        },
-    });
+    const response = await authenticatedApi.post(
+        `/tickets/${ticketId}/comments`,
+        formData,
+        {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        }
+    );
 
     return response.data;
 };
 
-export const markTicketAsResolved = async (ticketId: string): Promise<ApiBaseResponse<Ticket, null, null>> => {
-    const response = await authenticatedApi.post(`/tickets/${ticketId}/mark-as-resolved`);
+export const markTicketAsResolved = async (
+    ticketId: string
+): Promise<ApiBaseResponse<Ticket, null, null>> => {
+    const response = await authenticatedApi.post(
+        `/tickets/${ticketId}/mark-as-resolved`
+    );
 
     return response.data;
-}
+};
 
-export const markTicketAsClosed = async (ticketId: string): Promise<ApiBaseResponse<Ticket, null, null>> => {
-    const response = await authenticatedApi.post(`/tickets/${ticketId}/mark-as-closed`);
+export const markTicketAsClosed = async (
+    ticketId: string
+): Promise<ApiBaseResponse<Ticket, null, null>> => {
+    const response = await authenticatedApi.post(
+        `/tickets/${ticketId}/mark-as-closed`
+    );
 
     return response.data;
-}
+};

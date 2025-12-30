@@ -6,6 +6,7 @@ import { Can } from "@/components/permissions/can";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { User } from "@/types/auth";
+
 import { getRoleBadgeClass } from "./helpers";
 
 export const createUsersTableColumns = (

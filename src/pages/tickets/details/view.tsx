@@ -1,9 +1,11 @@
-import { memo, type FC } from "react";
-import type { TicketDetailsViewProps } from "./types";
-import TicketDetailsInformation from "./components/information";
+import { type FC,memo } from "react";
+
+import { Separator } from "@/components/ui/separator";
+
 import TicketComments from "./components/comments";
 import CreateTicketCommentForm from "./components/create-comment-form";
-import { Separator } from "@/components/ui/separator";
+import TicketDetailsInformation from "./components/information";
+import type { TicketDetailsViewProps } from "./types";
 
 const TicketDetailsView: FC<TicketDetailsViewProps> = ({
     ticket,

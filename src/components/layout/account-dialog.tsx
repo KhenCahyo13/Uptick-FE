@@ -1,8 +1,10 @@
-import { IconMail, IconShield, IconUserCircle } from "@tabler/icons-react";
-import { memo, type FC, useCallback } from "react";
+import { IconUserCircle } from "@tabler/icons-react";
+import { type FC, memo, useCallback } from "react";
 
 import { FallbackImage } from "@/components/fallback/image";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -12,8 +14,6 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/stores/auth-store";
 import { useComponentsStore } from "@/stores/components";
 

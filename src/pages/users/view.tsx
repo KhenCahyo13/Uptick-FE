@@ -3,9 +3,9 @@ import { type FC, memo } from "react";
 import { ContentLayout } from "@/components/layout/content-layout";
 
 import UsersCardOverview from "./components/card-overview";
+import UserCreateUpdateSheet from "./components/create-update-sheet";
 import UsersDataTable from "./components/data-table";
 import { UserDetailsSheet } from "./components/details-sheet";
-import UserCreateUpdateSheet from "./components/create-update-sheet";
 import type { UsersViewProps } from "./types";
 
 const UsersView: FC<UsersViewProps> = ({

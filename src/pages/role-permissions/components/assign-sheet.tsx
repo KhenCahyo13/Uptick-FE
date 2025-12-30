@@ -1,24 +1,24 @@
-import { type FC, memo, useEffect } from "react";
+import { IconShield } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type FC, memo, useEffect } from "react";
 import { toast } from "sonner";
-import { IconShield } from "@tabler/icons-react";
 
-import { assignPermissions, getRoleDetails } from "@/api/roles";
-import { getPermissions } from "@/api/permissions";
 import { getMe } from "@/api/me";
+import { getPermissions } from "@/api/permissions";
+import { assignPermissions, getRoleDetails } from "@/api/roles";
 import { FallbackAction } from "@/components/fallback/action";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useAuthStore } from "@/stores/auth-store";
+import type { Permission } from "@/types/role-permissions";
 
+import { assignPermissionsFormDefaultValues, assignPermissionsFormSchema } from "../schema";
 import type { RoleAssignPermissionsSheetProps } from "../types";
 import type { AssignPermissionsFormValues } from "../types";
-import { assignPermissionsFormDefaultValues, assignPermissionsFormSchema } from "../schema";
 import { AssignPermissionsSkeleton } from "./skeleton";
-import type { Permission } from "@/types/role-permissions";
 
 const RoleAssignPermissionsSheet: FC<RoleAssignPermissionsSheetProps> = ({
     open,
@@ -81,7 +81,7 @@ const RoleAssignPermissionsSheet: FC<RoleAssignPermissionsSheetProps> = ({
             const existingPermissionUuids = details.data.permissions.map((p: Permission) => p.uuid);
             form.setFieldValue('permissions', existingPermissionUuids);
         }
-    }, [details?.data?.permissions, open]);
+    }, [details?.data?.permissions, open, form]);
 
     const permissionOptions = (permissions?.data || []).map((permission) => ({
         label: permission.name,
@@ -116,7 +116,7 @@ const RoleAssignPermissionsSheet: FC<RoleAssignPermissionsSheetProps> = ({
                             />
                         ) : (
                             <form.Field name="permissions">
-                                {(field: any) => {
+                                {(field) => {
                                     const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
                                     const selectedPermissions: string[] = field.state.value || [];
 

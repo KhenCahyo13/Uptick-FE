@@ -30,7 +30,6 @@ const TicketsView: FC<TicketsViewProps> = ({
     openTicketHistoriesDialog,
     setOpenTicketHistoriesDialog,
     selectedTicketId,
-    setSelectedTicketId,
 }) => (
     <>
         <ContentLayout>

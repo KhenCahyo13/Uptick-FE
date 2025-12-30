@@ -1,6 +1,6 @@
 import { IconArrowRight, IconHistory } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
-import { memo, type FC } from "react";
+import { type FC,memo } from "react";
 
 import { getTicketHistories } from "@/api/tickets";
 import { FallbackAction } from "@/components/fallback/action";
@@ -11,8 +11,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Separator } from "@/components/ui/separator";
 import { formatToLocalDateTime } from "@/lib/datetime";
 import { getPriorityBadgeClass, getStatusBadgeClass } from "@/lib/ticket";
-import type { TicketHistoriesDialogProps } from "../types";
 import type { TicketHistory } from "@/types/ticket";
+
+import type { TicketHistoriesDialogProps } from "../types";
 import { TicketHistoriesSkeleton } from "./skeleton";
 
 const TicketHistoriesDialog: FC<TicketHistoriesDialogProps> = ({

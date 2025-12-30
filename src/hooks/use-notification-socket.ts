@@ -1,6 +1,13 @@
-import { useEffect } from 'react'
-import { echo } from '@/lib/echo'
-import { useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
+
+import { echo } from '@/lib/echo';
+import type { ApiBaseResponse } from '@/types/api';
+import type { Notification, NotificationMeta } from '@/types/notification';
+
+type NotificationCreatedEvent = {
+    payload: Notification;
+};
 
 export const useNotificationSocket = (userId?: string) => {
     const queryClient = useQueryClient();
@@ -10,14 +17,23 @@ export const useNotificationSocket = (userId?: string) => {
 
         const channel = echo.private(`users.${userId}`);
 
-        channel.listen('.notification.created', (event: any) => {
-            console.log('Realtime notification:', event);
+        channel.listen(
+            '.notification.created',
+            (event: NotificationCreatedEvent) => {
+                console.log('Realtime notification:', event);
 
-            queryClient.setQueryData<Notification[]>(
-                ['notifications'],
-                (old = []) => [event.payload, ...old]
-            );
-        });
+                queryClient.setQueryData<
+                    ApiBaseResponse<Notification[], NotificationMeta, null>
+                >(['notifications'], (old) => {
+                    if (!old) return old;
+
+                    return {
+                        ...old,
+                        data: [event.payload, ...old.data],
+                    };
+                });
+            }
+        );
 
         return () => {
             channel.stopListening('.notification.created');

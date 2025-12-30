@@ -1,14 +1,15 @@
-import { type FC } from "react";
 import { IconShield } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
+import { type FC } from "react";
 
 import { getRoleDetails } from "@/api/roles";
 import { FallbackAction } from "@/components/fallback/action";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { RoleDetailsSkeleton } from "./skeleton";
-import type { RoleDetailsSheetProps } from "../types";
 import type { Permission } from "@/types/role-permissions";
+
+import type { RoleDetailsSheetProps } from "../types";
+import { RoleDetailsSkeleton } from "./skeleton";
 
 export const RoleDetailsSheet: FC<RoleDetailsSheetProps> = ({
     open,

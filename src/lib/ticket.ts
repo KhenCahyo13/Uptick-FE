@@ -1,4 +1,4 @@
-import type { TicketPriority } from "@/types/ticket";
+import type { TicketPriority } from '@/types/ticket';
 
 export const getPriorityBadgeClass = (priority: TicketPriority | number) => {
     switch (priority) {
@@ -66,4 +66,4 @@ export const getPriorityLabel = (priority: number) => {
         default:
             return 'Unknown';
     }
-}
+};

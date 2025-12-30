@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
-import { useDebounce } from "use-debounce";
 import { toast } from "sonner";
+import { useDebounce } from "use-debounce";
 
 import { deleteUser, getUsers, getUsersOverview } from "@/api/users";
 import { useDataTableStore } from "@/stores/datatable-store";

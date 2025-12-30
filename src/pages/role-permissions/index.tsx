@@ -3,7 +3,7 @@ import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 
-import { getRoles, getRoleOverview } from "@/api/roles";
+import { getRoleOverview,getRoles } from "@/api/roles";
 import { useDataTableStore } from "@/stores/datatable-store";
 
 import { createRolesTableColumns } from "./data";
@@ -60,7 +60,6 @@ const RolePermissions = () => {
         openRoleDetailsSheet={openRoleDetailsSheet}
         setOpenRoleDetailsSheet={setOpenRoleDetailsSheet}
         selectedRoleUuid={selectedRoleUuid}
-        setSelectedRoleUuid={setSelectedRoleUuid}
         // Role Assign Sheet
         openRoleAssignSheet={openRoleAssignSheet}
         setOpenRoleAssignSheet={setOpenRoleAssignSheet}

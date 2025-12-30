@@ -35,7 +35,6 @@ export interface TicketHistoriesDialogStateProps {
     openTicketHistoriesDialog: boolean;
     setOpenTicketHistoriesDialog: (value: boolean) => void;
     selectedTicketId: string | null;
-    setSelectedTicketId: (id: string | null) => void;
 }
 
 export type TicketsViewProps = TicketCardOverviewProps & TicketsDataTableProps & TicketHistoriesDialogStateProps;

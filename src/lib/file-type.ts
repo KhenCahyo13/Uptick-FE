@@ -1,4 +1,8 @@
-import { IconFile, IconFileTypeJpg, IconFileTypePdf } from "@tabler/icons-react";
+import {
+    IconFile,
+    IconFileTypeJpg,
+    IconFileTypePdf,
+} from '@tabler/icons-react';
 
 export const getContainerBackgroundByFileType = (fileType: string) => {
     if (fileType.startsWith('image/')) {
@@ -8,7 +12,7 @@ export const getContainerBackgroundByFileType = (fileType: string) => {
     } else {
         return 'dark:bg-gray-900 bg-gray-100';
     }
-}
+};
 
 export const getTextColorByFileType = (fileType: string) => {
     if (fileType.startsWith('image/')) {
@@ -18,7 +22,7 @@ export const getTextColorByFileType = (fileType: string) => {
     } else {
         return 'dark:text-gray-200 text-gray-800';
     }
-}
+};
 
 export const getIconByFileType = (fileType: string) => {
     if (fileType.startsWith('image/')) {
@@ -28,7 +32,7 @@ export const getIconByFileType = (fileType: string) => {
     } else {
         return IconFile;
     }
-}
+};
 
 export const formatFileSize = (sizeInBytes: number): string => {
     if (sizeInBytes >= 1_000_000) {
@@ -38,4 +42,4 @@ export const formatFileSize = (sizeInBytes: number): string => {
     } else {
         return sizeInBytes + ' B';
     }
-}
+};

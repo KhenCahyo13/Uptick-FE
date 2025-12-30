@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useDebounce } from "use-debounce";
 import { toast } from "sonner";
+import { useDebounce } from "use-debounce";
 
 import { getTickets, getTicketsOverview, markTicketAsClosed, markTicketAsResolved } from "@/api/tickets";
+import { useAuthStore } from "@/stores/auth-store";
 import { useComponentsStore } from "@/stores/components";
 import { useDataTableStore } from "@/stores/datatable-store";
 
@@ -13,6 +15,8 @@ import TicketsView from "./view";
 
 const Tickets = () => {
     const queryClient = useQueryClient();
+    const navigate = useNavigate();
+    const { user } = useAuthStore();
     const [tempPriorityFilter, setTempPriorityFilter] = useState<string | null>(null);
     const [tempStatusFilter, setTempStatusFilter] = useState<string | null>(null);
     const [openTicketHistoriesDialog, setOpenTicketHistoriesDialog] = useState(false);
@@ -126,7 +130,13 @@ const Tickets = () => {
     
     const ticketsTable = useReactTable({
         data: tickets?.data || [],
-        columns: createTicketsTableColumns(handleMarkAsResolved, handleMarkAsClosed, handleOpenHistoriesDialog),
+        columns: createTicketsTableColumns(
+            handleMarkAsResolved,
+            handleMarkAsClosed,
+            handleOpenHistoriesDialog,
+            (path) => navigate({ to: path }),
+            user,
+        ),
         getCoreRowModel: getCoreRowModel(),
     });
 
@@ -179,7 +189,6 @@ const Tickets = () => {
         openTicketHistoriesDialog={openTicketHistoriesDialog}
         setOpenTicketHistoriesDialog={handleHistoriesDialogOpenChange}
         selectedTicketId={selectedTicketId}
-        setSelectedTicketId={setSelectedTicketId}
     />;
 };
 

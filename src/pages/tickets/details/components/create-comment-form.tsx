@@ -1,9 +1,11 @@
-import { memo, type FC } from "react";
-import { Button } from "@/components/ui/button";
 import { IconSend2 } from "@tabler/icons-react";
-import type { CreateTicketCommentFormProps } from "../types";
-import { TfTextareaInput } from "@/components/tanstack-form/textarea-input";
+import { type FC,memo } from "react";
+
 import { TfButtonFileInput } from "@/components/tanstack-form/button-file-input";
+import { TfTextareaInput } from "@/components/tanstack-form/textarea-input";
+import { Button } from "@/components/ui/button";
+
+import type { CreateTicketCommentFormProps } from "../types";
 
 const CreateTicketCommentForm: FC<CreateTicketCommentFormProps> = ({
     form,

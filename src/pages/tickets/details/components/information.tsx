@@ -1,12 +1,14 @@
-import { memo, type FC } from "react";
-import type { TicketDetailsInformationProps } from "../types";
-import { getPriorityBadgeClass, getStatusBadgeClass } from "@/lib/ticket";
+import { type FC,memo } from "react";
+
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { formatToLocalDateTime } from "@/lib/datetime";
-import { cn } from "@/lib/utils";
 import { formatFileSize, getContainerBackgroundByFileType, getIconByFileType, getTextColorByFileType } from "@/lib/file-type";
-import { Badge } from "@/components/ui/badge";
+import { getPriorityBadgeClass, getStatusBadgeClass } from "@/lib/ticket";
+import { cn } from "@/lib/utils";
+
+import type { TicketDetailsInformationProps } from "../types";
 import { TicketDetailsInformationSkeleton } from "./skeleton";
 
 const TicketDetailsInformation: FC<TicketDetailsInformationProps> = ({
@@ -23,15 +25,19 @@ const TicketDetailsInformation: FC<TicketDetailsInformationProps> = ({
                     <p className="font-medium">{ticket?.title}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Badge className={getPriorityBadgeClass(ticket?.priority_label!)}>{ticket?.priority_label}</Badge>
-                    <Badge className={getStatusBadgeClass(ticket?.status_label!)}>{ticket?.status_label}</Badge>
+                    <Badge className={getPriorityBadgeClass(ticket?.priority_label ?? 5)}>
+                        {ticket?.priority_label ?? 'Unknown'}
+                    </Badge>
+                    <Badge className={getStatusBadgeClass(ticket?.status_label ?? 'Unknown')}>
+                        {ticket?.status_label ?? 'Unknown'}
+                    </Badge>
                 </div>
             </div>
             <Separator />
             <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-x-2.5">
                     <Avatar className="w-10 h-10">
-                        <AvatarFallback className="bg-primary text-white font-medium">{ticket?.creator?.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                        <AvatarFallback className="bg-primary text-white font-medium">{ticket?.creator?.name?.slice(0, 2)?.toUpperCase() ?? '--'}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col">
                         <p className="text-sm font-medium">{ticket?.creator?.name}</p>
@@ -39,7 +45,7 @@ const TicketDetailsInformation: FC<TicketDetailsInformationProps> = ({
                     </div>
                 </div>
                 <div className="flex flex-col items-start gap-y-1 md:items-end">
-                    <p className="text-sm text-muted-foreground">{formatToLocalDateTime(ticket?.created_at!)}</p>
+                    <p className="text-sm text-muted-foreground">{ticket?.created_at ? formatToLocalDateTime(ticket.created_at) : '-'}</p>
                     <Badge className={cn(
                         ticket?.assignee ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                     )}>{ticket?.assignee ? `Assigned to ${ticket.assignee.name}` : 'Not Assigned Yet'}</Badge>

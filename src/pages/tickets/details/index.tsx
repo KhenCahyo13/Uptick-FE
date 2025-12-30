@@ -1,12 +1,14 @@
-import { useParams } from "@tanstack/react-router";
-import TicketDetailsView from "./view"
+import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useParams } from "@tanstack/react-router";
+import { toast } from "sonner";
+
 import { createTicketComment, getTicketComments, getTicketDetails } from "@/api/tickets";
 import { FallbackAction } from "@/components/fallback/action";
-import type { CreateTicketCommentFormValues } from "./types";
-import { useForm } from "@tanstack/react-form";
+
 import { createTicketCommentFormDefaultValues, createTicketCommentFormSchema } from "./schema";
-import { toast } from "sonner";
+import type { CreateTicketCommentFormValues } from "./types";
+import TicketDetailsView from "./view"
 
 const TicketDetails = () => {
     const queryClient = useQueryClient();

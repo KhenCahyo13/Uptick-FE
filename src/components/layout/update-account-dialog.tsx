@@ -1,11 +1,12 @@
-import { IconLock, IconMail, IconSettings, IconUser } from "@tabler/icons-react";
+import { IconSettings } from "@tabler/icons-react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
-import { memo, type FC, useCallback, useEffect } from "react";
+import { type FC, memo, useCallback, useEffect } from "react";
 import { toast } from "sonner";
 
 import { updateUser } from "@/api/users";
 import { TfTextInput } from "@/components/tanstack-form/text-input";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -15,11 +16,10 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
-import { Button } from "@/components/ui/button";
-import { useAuthStore } from "@/stores/auth-store";
-import { useComponentsStore } from "@/stores/components";
 import { updateUserFormDefaultValues, updateUserFormSchema } from "@/pages/users/schema";
 import type { UpdateUserFormValues } from "@/pages/users/types";
+import { useAuthStore } from "@/stores/auth-store";
+import { useComponentsStore } from "@/stores/components";
 
 const UpdateAccountDialog: FC = () => {
     const { user, setUser } = useAuthStore();

@@ -1,5 +1,5 @@
-import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const TicketDetailsInformationSkeleton = () => (
     <div className="flex flex-col gap-y-4">
