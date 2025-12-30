@@ -13,7 +13,9 @@ const Users = () => {
     const { search, limit, page, resetDataTable } = useDataTableStore();
     const [debouncedSearch] = useDebounce(search, 300);
     const [openUserDetailsSheet, setOpenUserDetailsSheet] = useState(false);
+    const [openUserCreateUpdateSheet, setOpenUserCreateUpdateSheet] = useState(false);
     const [selectedUserUuid, setSelectedUserUuid] = useState<string | null>(null);
+    const [userSheetMode, setUserSheetMode] = useState<'create' | 'update'>('create');
 
     const { data: users, isLoading: isUsersLoading, isError: isUsersError, refetch: refetchUsers } = useQuery({
         queryKey: [
@@ -35,7 +37,12 @@ const Users = () => {
     
     const usersTable = useReactTable({
         data: users?.data || [],
-        columns: createUsersTableColumns(setSelectedUserUuid, setOpenUserDetailsSheet),
+        columns: createUsersTableColumns(
+            setSelectedUserUuid, 
+            setOpenUserDetailsSheet, 
+            setOpenUserCreateUpdateSheet,
+            setUserSheetMode
+        ),
         getCoreRowModel: getCoreRowModel(),
     });
 
@@ -60,6 +67,11 @@ const Users = () => {
         setOpenUserDetailsSheet={setOpenUserDetailsSheet}
         selectedUserUuid={selectedUserUuid}
         setSelectedUserUuid={setSelectedUserUuid}
+        // User Create Update Sheet
+        openUserCreateUpdateSheet={openUserCreateUpdateSheet}
+        setOpenUserCreateUpdateSheet={setOpenUserCreateUpdateSheet}
+        userSheetMode={userSheetMode}
+        setUserSheetMode={setUserSheetMode}
     />;
 };
 

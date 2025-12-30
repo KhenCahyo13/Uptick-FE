@@ -1,7 +1,7 @@
 import { authenticatedApi } from "@/lib/axios";
 import type { ApiBaseResponse, ApiPagination } from "@/types/api";
 import type { User } from "@/types/auth";
-import type { UsersOverview } from "@/pages/users/types";
+import type { CreateUserFormValues, UpdateUserFormValues, UsersOverview } from "@/pages/users/types";
 
 export const getUsers = async (
     search?: string,
@@ -27,6 +27,18 @@ export const getUserDetails = async (uuid: string): Promise<ApiBaseResponse<User
 
 export const getUsersOverview = async (): Promise<ApiBaseResponse<UsersOverview, null, null>> => {
     const response = await authenticatedApi.get('/users/overview');
+
+    return response.data;
+}
+
+export const createUser = async (payload: CreateUserFormValues) => {
+    const response = await authenticatedApi.post('/users', payload);
+
+    return response.data;
+}
+
+export const updateUser = async (uuid: string, payload: UpdateUserFormValues) => {
+    const response = await authenticatedApi.patch(`/users/${uuid}`, payload);
 
     return response.data;
 }

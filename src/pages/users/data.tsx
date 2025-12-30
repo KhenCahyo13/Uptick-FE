@@ -1,4 +1,4 @@
-import { IconDots, IconEye } from "@tabler/icons-react";
+import { IconDots, IconEdit, IconEye } from "@tabler/icons-react";
 import { type ColumnDef } from "@tanstack/react-table"
 
 import { TtTableCell } from "@/components/data-table/cell";
@@ -11,6 +11,8 @@ import { getRoleBadgeClass } from "./helpers";
 export const createUsersTableColumns = (
     setSelectedUserUuid: (uuid: string | null) => void,
     setOpenUserDetailsSheet: (value: boolean) => void,
+    setOpenUserCreateUpdateSheet: (value: boolean) => void,
+    setUserSheetMode: (mode: 'create' | 'update') => void,
 ): ColumnDef<User>[] => [
     {
         accessorKey: 'id',
@@ -67,6 +69,12 @@ export const createUsersTableColumns = (
                 setOpenUserDetailsSheet(true);
             };
 
+            const handleEdit = () => {
+                setSelectedUserUuid(row.original.id);
+                setUserSheetMode('update');
+                setOpenUserCreateUpdateSheet(true);
+            };
+
             return (
                 <TtTableCell>
                     <DropdownMenu>
@@ -81,6 +89,15 @@ export const createUsersTableColumns = (
                                 >
                                     <IconEye size={18} />
                                     <span>Details</span>
+                                </DropdownMenuItem>
+                            </Can>
+                            <Can permission="users.update">
+                                <DropdownMenuItem
+                                    className="cursor-pointer gap-2"
+                                    onClick={handleEdit}
+                                >
+                                    <IconEdit size={18} />
+                                    <span>Edit</span>
                                 </DropdownMenuItem>
                             </Can>
                         </DropdownMenuContent>

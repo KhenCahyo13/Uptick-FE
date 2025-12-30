@@ -49,7 +49,7 @@ const UsersCardOverview: FC<UsersCardOverviewProps> = ({
                     </CardHeader>
                     <CardContent>
                         <div className="flex flex-col gap-y-2">
-                            <span className="text-3xl font-bold text-green-600 md:text-4xl">{usersOverview?.total_supports}</span>
+                            <span className="text-3xl font-bold text-green-600 md:text-4xl">{usersOverview?.total_support}</span>
                             <CardDescription className="text-normal text-muted-foreground">Support users</CardDescription>
                         </div>
                     </CardContent>

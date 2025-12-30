@@ -12,12 +12,14 @@ const UsersDataTable: FC<UsersDataTableProps> = ({
     isUsersLoading,
     isUsersError,
     refetchUsers,
+    onAddClick,
 }) => (
     <div className="flex flex-col gap-6">
         {/* Header */}
         <DataTableHeader
             title="Users Data"
             addPermission="users.create"
+            onAddClick={onAddClick}
         />
         {/* Body */}
         <DataTableBody
